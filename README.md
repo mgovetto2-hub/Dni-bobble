@@ -1,14 +1,11 @@
-# DNI BOBBLE 10.0 — HD Cartoon Arcade
+# DNI BOBBLE v10.1 — Motor y jugabilidad
 
-Primera entrega de la renovación HD:
-- Dos agentes seleccionables con atributos diferentes.
-- Escenario fijo del Registro Civil, dibujado en Canvas HD.
-- Enemigos con persecución y ataques a distancia.
-- Stages 1 a 5 y primer jefe, Impresora Maldita, con barra porcentual.
-- Controles arcade multitouch A/B/C y cruceta.
-- PWA instalable y caché offline.
+PWA arcade offline para GitHub Pages. Incluye física con gravedad y colisiones de plataformas, salto, proyectiles, captura y liberación de ciudadanos, IA especializada, dificultad progresiva, cinco jefes (stages 5, 10, 15, 20 y 25) con fases y barra de vida, dos agentes seleccionables y controles táctiles multitouch.
 
-## Publicar en GitHub Pages
-Subir el contenido completo de esta carpeta a la raíz del repositorio. En Settings > Pages seleccionar Deploy from a branch, `main` y `/ (root)`.
+## Publicar / actualizar
+1. Descomprimí el ZIP.
+2. Subí el contenido de la carpeta `DNI_BOBBLE_V10_1` al repositorio de GitHub Pages, reemplazando los archivos anteriores.
+3. Esperá a que GitHub Pages publique la actualización.
+4. En Android, cerrá completamente la PWA y volvé a abrirla. Si sigue apareciendo una versión vieja, borrá los datos del sitio desde Chrome y reinstalá la PWA.
 
-Controles: cruceta para moverse/saltar, A DNI, B salto, C Pasaporte. El Pasaporte se carga capturando enemigos.
+La versión visible en pantalla es **v10.1**. El juego se dibuja con Canvas y gráficos vectoriales; no utiliza sprites ilustrados externos.
