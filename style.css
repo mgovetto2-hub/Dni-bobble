@@ -8,3 +8,21 @@ body{min-height:0;background:radial-gradient(circle at 50% -10%,#273d76 0,#101a3
 html,body{position:fixed;inset:0;overflow:hidden!important;touch-action:none!important}
 .shell{max-height:100dvh;max-width:1100px}
 @media(max-width:600px){.shell{padding:env(safe-area-inset-top,3px) 4px env(safe-area-inset-bottom,3px);gap:3px}.top{min-height:35px}.game-wrap{padding:4px;gap:3px}.hud{padding:0 2px 2px}.controls{min-height:46px}.control-btn{min-height:42px;min-width:39px}.underbar{min-height:22px}}
+
+/* v4: keep title/start controls inside the visible game window */
+.canvas-box .overlay{padding:8px;overflow:hidden;place-items:center}
+.canvas-box .overlay .panel{width:min(480px,96%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:clamp(9px,2vh,18px) clamp(10px,2vw,20px)}
+.canvas-box .overlay .panel::-webkit-scrollbar{display:none}
+.canvas-box .overlay .panel h2{font-size:clamp(27px,5.5vw,46px);line-height:1.05;margin:3px 0}
+.canvas-box .overlay .panel p{margin:5px 0;font-size:clamp(10px,1.65vh,13px);line-height:1.25}
+.canvas-box .overlay .hero-preview{font-size:clamp(22px,4vh,34px);margin:5px}
+.canvas-box .overlay .main-btn{margin:5px 0;padding:10px 14px;min-height:40px}
+.canvas-box .overlay .hint,.canvas-box .overlay .tiny{font-size:clamp(9px,1.35vh,10px)!important;margin:4px 0}
+@media(max-height:760px){
+ .canvas-box .overlay .panel{padding:8px 12px}
+ .canvas-box .overlay .panel h2{font-size:clamp(25px,5vw,38px);margin:2px 0}
+ .canvas-box .overlay .panel p{font-size:11px;margin:3px 0}
+ .canvas-box .overlay .hero-preview{font-size:24px;margin:2px}
+ .canvas-box .overlay .main-btn{min-height:36px;padding:7px 12px;margin:3px 0}
+ .canvas-box .overlay .hint,.canvas-box .overlay .tiny{font-size:9px!important;margin:2px 0}
+}
