@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),W=960,H=600,$=id=>document.getElementById(id);
-const VERSION='10.2';
+const VERSION='10.3';
 let state='title',agentId=0,score=0,best=+(localStorage.getItem('dniBobbleBestV10')||0),lives=3,stage=1,frame=0,special=0,shots=[],enemyShots=[],enemies=[],drops=[],particles=[],keys={},boss=null,invuln=0,fireCd=0,passCd=0,contactCd=0,stageIntro=0;
 const agents=[{name:'AGENTE CLÁSICO',speed:235,jump:590,hp:5,shirt:'#236fa8',accent:'#f2cf64'},{name:'AGENTE ESPECIALISTA',speed:275,jump:655,hp:4,shirt:'#8a4f9c',accent:'#ffcf70'}];
 const platforms=[[0,548,960,52],[65,435,250,20],[645,435,250,20],[350,330,260,20],[70,225,220,20],[670,225,220,20]];
@@ -35,7 +35,35 @@ function hurt(){if(invuln>0||contactCd>0||state!=='playing')return;invuln=1.8;co
 function finish(win){state='result';if(score>best){best=score;localStorage.setItem('dniBobbleBestV10',best)}hud();$('resultTitle').textContent=win?'¡OPERATIVO COMPLETADO!':'¡OPERATIVO INTERRUMPIDO!';$('resultText').textContent=`Puntaje: ${String(score).padStart(6,'0')} · Récord: ${String(best).padStart(6,'0')}`;$('resultOverlay').classList.remove('hidden')}
 function nextStage(){if(stage>=25){finish(true);return}stage++;newStage()}
 // Stable one-way platform physics: jump through from below, land from above, and allow down+jump drop-through.
-function moveBody(o,dt,gravity=1450,isPlayer=false){let oldX=o.x,oldY=o.y;o.x+=o.vx*dt;o.x=clamp(o.x,0,W-o.w);o.y+=o.vy*dt;o.on=false;if(isPlayer&&o.dropTimer>0)o.dropTimer-=dt;if(o.vy>=0&&(!isPlayer||o.dropTimer<=0)){for(let q of platforms){if(oldY+o.h<=q[1]+5&&o.y+o.h>=q[1]&&o.x+o.w>q[0]+4&&o.x<q[0]+q[2]-4){o.y=q[1]-o.h;o.vy=0;o.on=true;break}}}if(isPlayer&&o.vy>=0){for(const e of enemies){if(!e.dead&&e.trapped>0&&oldY+o.h<=e.y-20+5&&o.y+o.h>=e.y-20&&o.x+o.w>e.x-8&&o.x<e.x+e.w+8){o.y=e.y-20-o.h;o.vy=0;o.on=true;break}}}if(o.y+o.h>=548){o.y=548-o.h;o.vy=0;o.on=true}if(o.y>H+80){o.y=480;o.vy=0}}
+function moveBody(o,dt,gravity=1450,isPlayer=false){
+// Apply gravity every simulation tick. Previously velocity was integrated without
+// gravity, so jump impulses never came back down and citizens appeared to hover.
+const oldY=o.y,oldBottom=o.y+o.h;
+if(isPlayer&&o.dropTimer>0)o.dropTimer=Math.max(0,o.dropTimer-dt);
+const dropping=isPlayer&&o.dropTimer>0;
+// Semi-implicit Euler keeps jumps stable at the fixed 60 Hz simulation rate.
+if(!o.on||o.vy<0)o.vy=Math.min(o.vy+gravity*dt,980);
+const nextY=o.y+o.vy*dt;
+const nextBottom=nextY+o.h;
+// Horizontal movement is independent from vertical landing.
+o.x=clamp(o.x+o.vx*dt,0,W-o.w);
+let landed=false;
+if(o.vy>=0&&!dropping){
+  for(const q of platforms){
+    const top=q[1],overlap=o.x+o.w>q[0]+3&&o.x<q[0]+q[2]-3;
+    if(overlap&&oldBottom<=top+5&&nextBottom>=top){o.y=top-o.h;o.vy=0;o.on=true;landed=true;break;}
+  }
+  if(isPlayer&&!landed){
+    for(const e of enemies){
+      if(!e.dead&&e.trapped>0){const top=e.y-20;if(o.x+o.w>e.x-8&&o.x<e.x+e.w+8&&oldBottom<=top+5&&nextBottom>=top){o.y=top-o.h;o.vy=0;o.on=true;landed=true;break;}}
+    }
+  }
+}
+if(!landed){o.y=nextY;o.on=false;}
+// Safety floor: all actors remain inside the playfield even after a missed landing.
+if(o.y+o.h>=548){o.y=548-o.h;o.vy=0;o.on=true;}
+if(o.y>H+80){o.y=548-o.h;o.vy=0;o.on=true;}
+}
 function playerPhysics(dt){let a=agents[agentId],dir=(keys.right?1:0)-(keys.left?1:0);let accel=p.on?1750:1050,friction=p.on?2100:420;if(dir){p.vx+=dir*accel*dt;p.face=dir}else{let f=friction*dt;p.vx=Math.abs(p.vx)<=f?0:p.vx-Math.sign(p.vx)*f}p.vx=clamp(p.vx,-a.speed,a.speed);if(keys.jump&&!p.jumpWas)p.jumpBuffer=.16;p.jumpWas=!!keys.jump;if(p.on)p.coyote=.12;else p.coyote=Math.max(0,p.coyote-dt);if(keys.down&&keys.jump&&p.on){p.dropTimer=.22;p.y+=3;p.on=false;p.vy=80;p.jumpBuffer=0}else if(p.jumpBuffer>0&&p.coyote>0){p.vy=-a.jump;p.on=false;p.coyote=0;p.jumpBuffer=0}p.jumpBuffer=Math.max(0,p.jumpBuffer-dt);moveBody(p,dt,1450,true);p.anim+=Math.abs(p.vx)*dt}
 function enemyAI(e,dt){if(e.dead)return;if(e.spawnGrace>0){e.spawnGrace-=dt;return}if(e.trapped>0){e.trapped-=dt;if(e.trapped<=0){e.stun=.45;e.vy=-80;burst(e.x+e.w/2,e.y+10,'#ffb65b',8)}return}if(e.stun>0){e.stun-=dt;return}let dx=(p.x+p.w/2)-(e.x+e.w/2),dy=(p.y+p.h/2)-(e.y+e.h/2),dist=Math.abs(dx),t=types[e.type];e.face=Math.sign(dx)||e.face;e.think-=dt;e.attack-=dt;let desired=0;if(t.kind==='ranged'){desired=dist>270?Math.sign(dx)*t.speed*.6:dist<185?-Math.sign(dx)*t.speed*.35:0;if(dist<390&&e.attack<=0){let a=Math.atan2(dy,dx);enemyShots.push({x:e.x+e.w/2,y:e.y+18,vx:Math.cos(a)*155,vy:Math.sin(a)*155,life:4,r:7});e.attack=rand(5,7)-Math.min(1,stage*.025)}}else{desired=Math.sign(dx)*t.speed*(1+Math.min(.18,stage*.006));if(t.kind==='runner')desired*=1.12;if(t.kind==='tank'&&dist<95)desired=0}e.vx=desired;moveBody(e,dt,1300,false);let jumpChance=t.kind==='jumper'||(t.kind==='runner'&&Math.abs(dy)>85);if(jumpChance&&e.on&&e.think<=0&&dist<330&&dy<-35){e.vy=-(t.kind==='jumper'?475:400);e.on=false;e.think=rand(2.4,3.8)}if(rect(e,p))hurt()}
 function bossAI(dt){if(!boss)return;let b=boss,dx=(p.x+p.w/2)-(b.x+b.w/2),dist=Math.abs(dx);b.phase=b.hp/b.max<.3?3:b.hp/b.max<.65?2:1;b.x+=Math.sign(dx)*((b.phase===3?75:48)*dt);b.x=clamp(b.x,15,W-b.w-15);b.attack-=dt;b.jump-=dt;if(b.jump<=0){b.vy=-(b.phase===3?540:440);b.jump=b.phase===3?3.1:4.4}b.vy=(b.vy||0)+1200*dt;b.y+=b.vy*dt;if(b.y+b.h>=548){b.y=548-b.h;b.vy=0}if(b.attack<=0){let n=b.phase===1?1:b.phase===2?2:3;for(let i=0;i<n;i++){let a=Math.atan2((p.y+25)-(b.y+55),(p.x+20)-(b.x+70))+(i-(n-1)/2)*.22;enemyShots.push({x:b.x+b.w/2,y:b.y+55,vx:Math.cos(a)*165,vy:Math.sin(a)*165,life:4,r:9})}b.attack=b.phase===1?3.8:b.phase===2?3.0:2.4}if(rect({x:b.x+8,y:b.y+8,w:b.w-16,h:b.h-8},p))hurt()}

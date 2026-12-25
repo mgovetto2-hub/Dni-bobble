@@ -1,4 +1,4 @@
-# DNI BOBBLE V10.2 – Jugabilidad equilibrada
+# DNI BOBBLE V10.3 – Jugabilidad equilibrada
 
 PWA arcade offline para GitHub Pages. Reemplaza los archivos de la versión anterior por el contenido de esta carpeta.
 
