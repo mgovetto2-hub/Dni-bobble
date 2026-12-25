@@ -1,4 +1,4 @@
-# DNI BOBBLE — PWA arcade
+# DNI BOBBLE v7.0 — PWA arcade
 
 Juego arcade de plataformas para navegador, instalable como PWA y preparado para GitHub Pages.
 

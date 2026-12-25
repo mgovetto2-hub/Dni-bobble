@@ -45,3 +45,25 @@ html,body{position:fixed;inset:0;overflow:hidden!important;touch-action:none!imp
 .controls,.controls *{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .control-btn{position:relative;z-index:40;pointer-events:auto;cursor:pointer}
 .control-btn:active{filter:brightness(1.25)}
+
+/* v7: arcade controller layout */
+.logo{appearance:none;display:grid;place-items:center;cursor:pointer;padding:0;font:1000 19px system-ui;color:#fff;touch-action:manipulation}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:clamp(5px,2vw,18px);min-height:clamp(94px,18vh,142px);padding:5px 4px}
+.dpad{display:grid;grid-template-columns:repeat(3,clamp(32px,5.2vw,54px));grid-template-rows:repeat(3,clamp(28px,5.2vh,46px));gap:3px;align-items:stretch;justify-items:stretch}
+.dpad .control-btn{min-width:0;min-height:0;width:100%;height:100%;padding:0;font-size:clamp(14px,2vw,21px)}
+.dpad-center{display:grid;place-items:center;color:#7192c9;font-size:17px}
+.middle-controls{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+.middle-controls .control-btn{min-width:clamp(65px,10vw,100px);min-height:clamp(38px,6vh,52px);padding:5px 9px;font-size:clamp(10px,1.6vw,14px)}
+.start-control{background:linear-gradient(#f6d96b,#d98b35);border-color:#ffe18a;color:#34200d}
+.pause-control{background:#263e76;border-color:#7898d6;color:#fff}
+.action-controls{display:flex;align-items:center;gap:clamp(4px,1vw,10px)}
+.action-controls .control-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:clamp(43px,6.5vw,70px);min-height:clamp(48px,8vh,68px);padding:4px}
+.action-controls .control-btn b{font-size:clamp(18px,3vw,26px);line-height:1}
+.action-controls .control-btn small{font-size:clamp(8px,1.3vw,11px);font-weight:900}
+.action-a{background:#137c9a;border-color:#53d8f2}
+.action-b{background:#315b8c;border-color:#7aa9e4}
+.action-c{background:#984b8c;border-color:#e58bd7}
+.version-foot{font-size:9px;color:#7f9bd2;font-weight:900}
+.control-btn{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;pointer-events:auto}
+@media(max-width:600px){.controls{min-height:100px;gap:3px;padding:3px 1px}.dpad{grid-template-columns:repeat(3,clamp(29px,8vw,43px));grid-template-rows:repeat(3,clamp(25px,5vh,36px));gap:2px}.middle-controls{gap:5px}.middle-controls .control-btn{min-width:58px;min-height:34px;padding:3px 5px;font-size:10px}.action-controls{gap:3px}.action-controls .control-btn{min-width:clamp(39px,11vw,54px);min-height:45px}.action-controls .control-btn small{font-size:8px}.underbar{font-size:9px}}
+@media(max-height:520px){.controls{min-height:76px}.dpad{grid-template-rows:repeat(3,23px)}.action-controls .control-btn{min-height:42px}.middle-controls .control-btn{min-height:30px}}

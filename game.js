@@ -33,7 +33,7 @@ function shoot(type){if(state!=='playing')return;if(type==='pass'){if(special<10
 function hitEnemy(e,s){if(e.trapped>0&&s.type==='dni'){e.dead=true;score+=e.boss?500:150;special=Math.min(100,special+12);burst(e.x+e.w/2,e.y+e.h/2,'#ffe16a',14);beep(760,.09);return}if(s.type==='pass'){e.hp-=e.boss?2:1;if(e.hp<=0){e.dead=true;score+=e.boss?1500:200;special=Math.min(100,special+15)}else{e.trapped=100}burst(e.x+e.w/2,e.y+e.h/2,'#ffdd62',10)}else{e.trapped=150;e.vx=0;burst(e.x+e.w/2,e.y+e.h/2,'#8ceeff',8);special=Math.min(100,special+5)}}
 function burst(x,y,c,n){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.8)*6,c,life:25})}
 function hurt(){if(invuln>0)return;lives--;invuln=100;player.vy=-7;beep(120,.2,'sawtooth');if(lives<=0)end(false);updateHud()}
-function update(){if(state!=='playing')return;frame++;if(invuln>0)invuln--;if(dniCooldown>0)dniCooldown--;if(passCooldown>0)passCooldown--;let p=player;let move=(keys.right?1:0)-(keys.left?1:0);p.vx=move*4.2;if(move)p.dir=move;p.x+=p.vx;p.x=Math.max(0,Math.min(W-p.w,p.x));if((keys.jump||keys.up)&&p.on){p.vy=-11.5;p.on=false;beep(330,.05)}p.vy+=.48;p.y+=p.vy;p.on=false;let pl=platformAt(p.x,p.y);if(pl&&p.vy>=0){p.y=pl[1]-p.h;p.vy=0;p.on=true}if(p.y+p.h>548){p.y=548-p.h;p.vy=0;p.on=true}
+function update(){if(state!=='playing')return;frame++;if(invuln>0)invuln--;if(dniCooldown>0)dniCooldown--;if(passCooldown>0)passCooldown--;let p=player;let move=(keys.right?1:0)-(keys.left?1:0);p.vx=move*4.2;if(move)p.dir=move;p.x+=p.vx;p.x=Math.max(0,Math.min(W-p.w,p.x));if((keys.jump||keys.up)&&p.on){p.vy=-11.5;p.on=false;beep(330,.05)}if(keys.down&&!p.on){p.vy=Math.max(p.vy,7)}p.vy+=.48;p.y+=p.vy;p.on=false;let pl=platformAt(p.x,p.y);if(pl&&p.vy>=0){p.y=pl[1]-p.h;p.vy=0;p.on=true}if(p.y+p.h>548){p.y=548-p.h;p.vy=0;p.on=true}
 if(keys.dni)shoot('dni');if(keys.pass)shoot('pass')
 shots.forEach(s=>{s.x+=s.vx;s.life--;s.rot+=.08;if(s.x<0||s.x>W)s.life=0;enemies.forEach(e=>{if(!e.dead&&Math.abs((e.x+e.w/2)-s.x)<(e.w/2+12)&&Math.abs((e.y+e.h/2)-s.y)<(e.h/2+12)){hitEnemy(e,s);s.life=0}})});shots=shots.filter(s=>s.life>0);
 enemies.forEach(e=>{if(e.dead)return;if(e.trapped>0){e.trapped--;if(e.trapped===0){e.vx=(Math.random()>.5?1:-1)*(1.3+world*.15)}return}e.jump--;if(e.jump<0&&Math.random()<.025){e.vy=-7;e.jump=90}e.vy=(e.vy||0)+.35;e.y+=e.vy;if(e.y+e.h>=548){e.y=548-e.h;e.vy=0}e.x+=e.vx;if(e.x<10||e.x+e.w>W-10)e.vx*=-1;if(Math.abs(e.x-p.x)<p.w&&Math.abs(e.y-p.y)<p.h)hurt();});
@@ -47,29 +47,18 @@ document.getElementById('helpBtn').onclick=()=>{const el=document.getElementById
 document.getElementById('startBtn').onclick=start;
 menuChoices.forEach((b,i)=>b.addEventListener('focus',()=>{menuIndex=i;setMenuFocus()}));
 setMenuFocus();document.getElementById('againBtn').onclick=start;document.getElementById('pauseBtn').onclick=()=>{if(state==='playing'){state='paused';pauseOverlay.classList.remove('hidden')}};document.getElementById('resumeBtn').onclick=()=>{state='playing';pauseOverlay.classList.add('hidden')};document.getElementById('soundBtn').onclick=()=>{sound=!sound;document.getElementById('soundBtn').textContent=sound?'🔊':'🔇'};
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();
-if(state==='title'&&(k==='arrowdown'||k==='arrowright'||k==='arrowup'||k==='arrowleft')){e.preventDefault();menuIndex=(menuIndex+((k==='arrowdown'||k==='arrowright')?1:menuChoices.length-1))%menuChoices.length;setMenuFocus();return}
-if(state==='title'&&(k==='enter'||k===' ')){e.preventDefault();menuChoices[menuIndex]?.click();return}
-if((k==='enter'||k===' ')&&state==='title'){e.preventDefault();start();return}if(['arrowleft','arrowright','arrowup',' ','z','x'].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')keys.left=true;if(k==='arrowright'||k==='d')keys.right=true;if(k===' '||k==='arrowup'||k==='w')keys.jump=true;if(k==='z')keys.dni=true;if(k==='x')keys.pass=true;if(k==='escape'&&state==='playing'){state='paused';pauseOverlay.classList.remove('hidden')}});
-window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')keys.left=false;if(k==='arrowright'||k==='d')keys.right=false;if(k===' '||k==='arrowup'||k==='w')keys.jump=false;if(k==='z')keys.dni=false;if(k==='x')keys.pass=false});
-// Controles táctiles independientes: cada botón conserva su propio estado.
-const controlButtons=[...document.querySelectorAll('.control-btn')];
-function pressControl(key){keys[key]=true}
-function releaseControl(key){keys[key]=false}
-controlButtons.forEach(b=>{
- const key=b.dataset.key;
- b.style.touchAction='none';
- b.addEventListener('pointerdown',e=>{e.preventDefault();pressControl(key);try{b.setPointerCapture(e.pointerId)}catch(_){}},{passive:false});
- b.addEventListener('pointerup',e=>{e.preventDefault();releaseControl(key)},{passive:false});
- b.addEventListener('pointercancel',()=>releaseControl(key));
- b.addEventListener('lostpointercapture',()=>releaseControl(key));
- // Fallback explícito para WebViews/navegadores Android que no entregan PointerEvents correctamente.
- b.addEventListener('touchstart',e=>{e.preventDefault();pressControl(key)},{passive:false});
- b.addEventListener('touchend',e=>{e.preventDefault();releaseControl(key)},{passive:false});
- b.addEventListener('touchcancel',()=>releaseControl(key),{passive:false});
- b.addEventListener('mousedown',e=>{e.preventDefault();pressControl(key)});
- b.addEventListener('mouseup',()=>releaseControl(key));
- b.addEventListener('mouseleave',()=>releaseControl(key));
+// El control del juego se realiza exclusivamente desde el panel arcade táctil.
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&state==='playing'){state='paused';pauseOverlay.classList.remove('hidden')}});
+const holdButtons=[...document.querySelectorAll('.control-btn[data-key]')];
+holdButtons.forEach(btn=>{
+ const key=btn.dataset.key;
+ btn.style.touchAction='none';
+ const down=e=>{e.preventDefault();keys[key]=true;btn.classList.add('pressed');try{btn.setPointerCapture(e.pointerId)}catch(_){}};
+ const up=e=>{if(e)e.preventDefault();keys[key]=false;btn.classList.remove('pressed')};
+ btn.addEventListener('pointerdown',down,{passive:false});
+ btn.addEventListener('pointerup',up,{passive:false});
+ btn.addEventListener('pointercancel',up,{passive:false});
+ btn.addEventListener('lostpointercapture',up,{passive:false});
 });
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});

@@ -7,13 +7,13 @@
 <meta name="description" content="DNI Bobble: aventura arcade del Registro Civil.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7.0">
 <title>DNI BOBBLE</title>
 </head>
 <body>
 <main class="shell">
   <header class="top">
-    <div class="brand"><span class="logo">DNI</span><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small><span class="version-tag">v6.0</span></div></div>
+    <div class="brand"><button id="homeBtn" class="logo" type="button" aria-label="Volver al inicio">DNI</button><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small><span class="version-tag">v7.0</span></div></div>
     <div class="top-actions"><button id="soundBtn" class="small-btn" aria-label="Activar o silenciar sonido">🔊</button><button id="installBtn" class="small-btn" hidden>＋ Instalar</button></div>
   </header>
   <section class="game-wrap">
@@ -38,20 +38,29 @@
           <p>Capturá ciudadanos con tu <b>DNI</b>, activá el <b>Pasaporte</b> para despejar la oficina y superá los cinco mundos.</p>
           <div class="menu-actions"><button id="startBtn" class="main-btn menu-choice" data-menu="0">▶ COMENZAR OPERATIVO</button><button id="helpBtn" class="menu-choice secondary-btn" data-menu="1">⌨ CONTROLES</button></div>
           <p class="hint">Mover: ← → / A D · Saltar: ESPACIO / ↑ · DNI: Z · Pasaporte: X</p>
-          <p class="tiny">UN JUGADOR · NORMAL · v6.0</p><p id="helpText" class="help-text hidden">← → o A/D: mover · ↑ o ESPACIO: saltar · Z: DNI · X: Pasaporte · ESC: pausa. En celular podés mantener varios botones a la vez.</p><p class="menu-hint">Usá ↑ ↓ y ENTER para elegir.</p>
+          <p class="tiny">UN JUGADOR · NORMAL · v7.0</p><p id="helpText" class="help-text hidden">← → o A/D: mover · ↑ o ESPACIO: saltar · Z: DNI · X: Pasaporte · ESC: pausa. En celular podés mantener varios botones a la vez.</p><p class="menu-hint">Usá ↑ ↓ y ENTER para elegir.</p>
         </div>
       </div>
       <div id="pauseOverlay" class="overlay hidden"><div class="panel compact"><h2>PAUSA</h2><p>El operativo está en pausa.</p><button id="resumeBtn" class="main-btn">CONTINUAR</button></div></div>
       <div id="resultOverlay" class="overlay hidden"><div class="panel compact"><div class="eyebrow">OPERATIVO FINALIZADO</div><h2 id="resultTitle">¡BUEN TRABAJO!</h2><p id="resultText"></p><button id="againBtn" class="main-btn">VOLVER A JUGAR</button></div></div>
     <div class="controls">
-      <div class="move-controls"><button class="control-btn" data-key="left">◀</button><button class="control-btn" data-key="right">▶</button></div>
-      <div class="action-controls"><button class="control-btn jump" data-key="jump">SALTO</button><button class="control-btn dni" data-key="dni">DNI</button><button class="control-btn pass" data-key="pass">PASAPORTE</button></div>
+      <div class="dpad" aria-label="Direcciones">
+        <span class="dpad-spacer"></span><button class="control-btn direction" data-key="up" aria-label="Arriba">▲</button><span class="dpad-spacer"></span>
+        <button class="control-btn direction" data-key="left" aria-label="Izquierda">◀</button><span class="dpad-center">✦</span><button class="control-btn direction" data-key="right" aria-label="Derecha">▶</button>
+        <span class="dpad-spacer"></span><button class="control-btn direction" data-key="down" aria-label="Abajo">▼</button><span class="dpad-spacer"></span>
+      </div>
+      <div class="middle-controls"><button id="startGameBtn" class="control-btn start-control">START</button><button id="pauseBtn" class="control-btn pause-control">PAUSA</button></div>
+      <div class="action-controls">
+        <button class="control-btn action-a" data-key="dni" aria-label="A: lanzar DNI"><b>A</b><small>DNI</small></button>
+        <button class="control-btn action-b" data-key="jump" aria-label="B: saltar"><b>B</b><small>SALTO</small></button>
+        <button class="control-btn action-c" data-key="pass" aria-label="C: pasaporte"><b>C</b><small>PASAP.</small></button>
+      </div>
     </div>
-    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><button id="pauseBtn" class="pause-btn">Ⅱ PAUSA</button></div>
+    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><span class="version-foot">DNI BOBBLE · v7.0</span></div>
   </section>
   <footer>Hecho para sobrevivir a cualquier fila. <span>© DNI BOBBLE · ARCADE</span></footer>
 </main>
-<script src="game.js"></script>
+<script src="game.js?v=7.0"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 let deferredPrompt; const installBtn=document.getElementById('installBtn');
