@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101a3a">
+<meta name="description" content="DNI Bobble: aventura arcade del Registro Civil.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>DNI BOBBLE</title>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><span class="logo">DNI</span><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small></div></div>
+    <div class="top-actions"><button id="soundBtn" class="small-btn" aria-label="Activar o silenciar sonido">🔊</button><button id="installBtn" class="small-btn" hidden>＋ Instalar</button></div>
+  </header>
+  <section class="game-wrap">
+    <div class="hud">
+      <div><span class="hud-label">PUNTOS</span><b id="score">000000</b></div>
+      <div><span class="hud-label">MUNDO</span><b id="world">01 / 05</b></div>
+      <div><span class="hud-label">VIDAS</span><b id="lives">♥ ♥ ♥</b></div>
+      <div><span class="hud-label">RÉCORD</span><b id="best">000000</b></div>
+    </div>
+    <div class="canvas-box">
+      <canvas id="game" width="960" height="600" aria-label="Videojuego DNI Bobble"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <div class="eyebrow">REGISTRO CIVIL PRESENTA</div>
+          <h2>DNI <em>BOBBLE</em></h2>
+          <p class="tagline">¡El operativo está fuera de control!</p>
+          <div class="hero-preview"><span>🧑‍💼</span><span class="vs">VS</span><span>📄</span></div>
+          <p>Capturá ciudadanos con tu <b>DNI</b>, activá el <b>Pasaporte</b> para despejar la oficina y superá los cinco mundos.</p>
+          <button id="startBtn" class="main-btn">▶ COMENZAR OPERATIVO</button>
+          <p class="hint">Mover: ← → / A D · Saltar: ESPACIO / ↑ · DNI: Z · Pasaporte: X</p>
+          <p class="tiny">Un jugador · Dificultad normal · Récord guardado en este dispositivo</p>
+        </div>
+      </div>
+      <div id="pauseOverlay" class="overlay hidden"><div class="panel compact"><h2>PAUSA</h2><p>El operativo está en pausa.</p><button id="resumeBtn" class="main-btn">CONTINUAR</button></div></div>
+      <div id="resultOverlay" class="overlay hidden"><div class="panel compact"><div class="eyebrow">OPERATIVO FINALIZADO</div><h2 id="resultTitle">¡BUEN TRABAJO!</h2><p id="resultText"></p><button id="againBtn" class="main-btn">VOLVER A JUGAR</button></div></div>
+    </div>
+    <div class="controls">
+      <div class="move-controls"><button class="control-btn" data-key="left">◀</button><button class="control-btn" data-key="right">▶</button></div>
+      <div class="action-controls"><button class="control-btn jump" data-key="jump">SALTO</button><button class="control-btn dni" data-key="dni">DNI</button><button class="control-btn pass" data-key="pass">PASAPORTE</button></div>
+    </div>
+    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><button id="pauseBtn" class="pause-btn">Ⅱ PAUSA</button></div>
+  </section>
+  <footer>Hecho para sobrevivir a cualquier fila. <span>© DNI BOBBLE · ARCADE</span></footer>
+</main>
+<script src="game.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+let deferredPrompt; const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false;});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true;});
+</script>
+</body></html>
