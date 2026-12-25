@@ -26,3 +26,17 @@ html,body{position:fixed;inset:0;overflow:hidden!important;touch-action:none!imp
  .canvas-box .overlay .main-btn{min-height:36px;padding:7px 12px;margin:3px 0}
  .canvas-box .overlay .hint,.canvas-box .overlay .tiny{font-size:9px!important;margin:2px 0}
 }
+
+/* v5 menu, full game-wrap overlay and visible build label */
+.game-wrap{position:relative}
+.game-wrap>.overlay{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:12px;overflow:hidden;background:#071027eF}
+.game-wrap>.overlay.hidden{display:none!important}
+.game-wrap>.overlay .panel{width:min(520px,96%);max-height:calc(100% - 12px);overflow:auto;padding:clamp(12px,2vh,22px);scrollbar-width:none}
+.game-wrap>.overlay .panel::-webkit-scrollbar{display:none}
+.menu-actions{display:flex;flex-direction:column;align-items:center;gap:5px}
+.menu-choice{width:min(310px,100%);margin:3px 0}
+.secondary-btn{border:2px solid #7195d9;border-bottom-width:4px;background:#203c72;color:#fff;border-radius:9px;padding:9px 14px;font-weight:900;cursor:pointer}
+.menu-choice:focus,.menu-choice.selected{outline:3px solid #fff;outline-offset:3px;filter:brightness(1.2);transform:scale(1.025)}
+.version-tag{display:inline-block;margin-left:8px;padding:2px 6px;border:1px solid #6ce4ff;border-radius:5px;color:#8ceaff;font-size:9px;font-weight:900;letter-spacing:1px;vertical-align:middle}
+.menu-hint{font-size:10px!important;color:#9db5e8!important;margin-top:5px!important}
+.help-text{background:#102750;border:1px solid #5479b6;border-radius:8px;padding:8px;color:#e7f4ff!important}
