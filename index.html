@@ -7,13 +7,13 @@
 <meta name="description" content="DNI Bobble: aventura arcade del Registro Civil.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9.0">
+<link rel="stylesheet" href="style.css?v=10.0">
 <title>DNI BOBBLE</title>
 </head>
 <body>
 <main class="shell">
   <header class="top">
-    <div class="brand"><button id="homeBtn" class="logo" type="button" aria-label="Volver al inicio">DNI</button><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small><span class="version-tag">v9.0</span></div></div>
+    <div class="brand"><button id="homeBtn" class="logo" type="button" aria-label="Volver al inicio">DNI</button><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small><span class="version-tag">v10.0</span></div></div>
     <div class="top-actions"><button id="soundBtn" class="small-btn" aria-label="Activar o silenciar sonido">🔊</button><button id="installBtn" class="small-btn" hidden>＋ Instalar</button></div>
   </header>
   <section class="game-wrap">
@@ -34,11 +34,13 @@
           <div class="eyebrow">REGISTRO CIVIL PRESENTA</div>
           <h2>DNI <em>BOBBLE</em></h2>
           <p class="tagline">¡El operativo está fuera de control!</p>
-          <div class="hero-preview"><span>🧑‍💼</span><span class="vs">VS</span><span>📄</span></div>
+          <div class="hero-preview"><span>🧑‍💼</span><span class="vs">VS</span><span>👩‍💼</span></div>
+          <p><b>Elegí tu agente</b></p>
+          <div class="agent-picker"><button id="agent1" class="agent-card selected" type="button"><span>🧑‍💼</span><b>AGENTE CLÁSICO</b><small>Equilibrado · Más resistencia</small></button><button id="agent2" class="agent-card" type="button"><span>👩‍💼</span><b>AGENTE ESPECIALISTA</b><small>Más velocidad · Salto alto</small></button></div>
           <p>Capturá ciudadanos con tu <b>DNI</b>, activá el <b>Pasaporte</b> para despejar la oficina y superá los cinco mundos.</p>
           <div class="menu-actions"><button id="startBtn" class="main-btn menu-choice" data-menu="0">▶ COMENZAR OPERATIVO</button><button id="helpBtn" class="menu-choice secondary-btn" data-menu="1">⌨ CONTROLES</button></div>
           <p class="hint">Mover: ← → / A D · Saltar: ESPACIO / ↑ · DNI: Z · Pasaporte: X</p>
-          <p class="tiny">UN JUGADOR · NORMAL · 25 STAGES · v9.0</p><p id="helpText" class="help-text hidden">← → o A/D: mover · ↑ o ESPACIO: saltar · Z: DNI · X: Pasaporte · ESC: pausa. En celular podés mantener varios botones a la vez.</p><p class="menu-hint">Usá ↑ ↓ y ENTER para elegir.</p>
+          <p class="tiny">UN JUGADOR · HD CARTOON · 2 AGENTES · v10.0</p><p id="helpText" class="help-text hidden">← → o A/D: mover · ↑ o ESPACIO: saltar · Z: DNI · X: Pasaporte · ESC: pausa. En celular podés mantener varios botones a la vez.</p><p class="menu-hint">Usá ↑ ↓ y ENTER para elegir.</p>
         </div>
       </div>
       <div id="pauseOverlay" class="overlay hidden"><div class="panel compact"><h2>PAUSA</h2><p>El operativo está en pausa.</p><button id="resumeBtn" class="main-btn">CONTINUAR</button></div></div>
@@ -56,11 +58,11 @@
         <button class="control-btn action-c" data-key="pass" aria-label="C: pasaporte"><b>C</b><small>PASAP.</small></button>
       </div>
     </div>
-    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><span class="version-foot">DNI BOBBLE · v9.0</span></div>
+    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><span class="version-foot">DNI BOBBLE · v10.0</span></div>
   </section>
   <footer>Hecho para sobrevivir a cualquier fila. <span>© DNI BOBBLE · ARCADE</span></footer>
 </main>
-<script src="game.js?v=9.0"></script>
+<script src="game.js?v=10.0"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 let deferredPrompt; const installBtn=document.getElementById('installBtn');

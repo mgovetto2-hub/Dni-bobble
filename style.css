@@ -67,3 +67,12 @@ html,body{position:fixed;inset:0;overflow:hidden!important;touch-action:none!imp
 .control-btn{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;pointer-events:auto}
 @media(max-width:600px){.controls{min-height:100px;gap:3px;padding:3px 1px}.dpad{grid-template-columns:repeat(3,clamp(29px,8vw,43px));grid-template-rows:repeat(3,clamp(25px,5vh,36px));gap:2px}.middle-controls{gap:5px}.middle-controls .control-btn{min-width:58px;min-height:34px;padding:3px 5px;font-size:10px}.action-controls{gap:3px}.action-controls .control-btn{min-width:clamp(39px,11vw,54px);min-height:45px}.action-controls .control-btn small{font-size:8px}.underbar{font-size:9px}}
 @media(max-height:520px){.controls{min-height:76px}.dpad{grid-template-rows:repeat(3,23px)}.action-controls .control-btn{min-height:42px}.middle-controls .control-btn{min-height:30px}}
+
+/* V10 HD interface and character select */
+.agent-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px auto;max-width:390px}
+.agent-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 6px;border:2px solid #536da6;border-radius:10px;background:#172b55;color:#fff;font:inherit;cursor:pointer}
+.agent-card span{font-size:30px}.agent-card b{font-size:10px;letter-spacing:.4px}.agent-card small{font-size:9px;color:#b8c9ee}
+.agent-card.selected{border-color:#ffe16a;background:#294b7c;box-shadow:0 0 0 2px #ffe16a55}
+#game{image-rendering:auto}
+.version-tag{background:#183b63}
+@media(max-width:520px){.agent-card{padding:6px 3px}.agent-card span{font-size:24px}.agent-card b{font-size:9px}.agent-card small{font-size:8px}}
