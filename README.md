@@ -1,4 +1,4 @@
-# DNI BOBBLE V10.4 – Jefe renovado y dificultad equilibrada
+# DNI BOBBLE V10.5 – Jefe renovado y dificultad equilibrada
 
 PWA arcade offline para GitHub Pages. Incluye el jefe ilustrado adaptado de la hoja de sprites proporcionada.
 
@@ -12,3 +12,6 @@ PWA arcade offline para GitHub Pages. Incluye el jefe ilustrado adaptado de la h
 
 ## Publicación
 Reemplazar todos los archivos del repositorio por el contenido de esta carpeta. Mantener `jefe_registro.png` junto a `index.html` y `game.js`. Cerrar por completo la PWA y volver a abrirla para actualizar el caché.
+
+
+V10.5: boss sprite frames are extracted with transparent backgrounds from the supplied white-background sprite sheet. Includes idle, walk, attack and damage animation frames.
