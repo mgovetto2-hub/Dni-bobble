@@ -1,0 +1,19 @@
+{
+  "name": "DNI Bobble - Operativo Arcade",
+  "short_name": "DNI Bobble",
+  "description": "Aventura arcade del Registro Civil",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#080f25",
+  "theme_color": "#101a3a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
