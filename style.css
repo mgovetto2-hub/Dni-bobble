@@ -40,3 +40,8 @@ html,body{position:fixed;inset:0;overflow:hidden!important;touch-action:none!imp
 .version-tag{display:inline-block;margin-left:8px;padding:2px 6px;border:1px solid #6ce4ff;border-radius:5px;color:#8ceaff;font-size:9px;font-weight:900;letter-spacing:1px;vertical-align:middle}
 .menu-hint{font-size:10px!important;color:#9db5e8!important;margin-top:5px!important}
 .help-text{background:#102750;border:1px solid #5479b6;border-radius:8px;padding:8px;color:#e7f4ff!important}
+
+/* v6 touch controls: reliable independent finger input */
+.controls,.controls *{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.control-btn{position:relative;z-index:40;pointer-events:auto;cursor:pointer}
+.control-btn:active{filter:brightness(1.25)}

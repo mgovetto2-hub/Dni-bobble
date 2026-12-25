@@ -10,7 +10,7 @@ const bossNames=['EL MONSTRUO DEL PAPELEO','LA IMPRESORA MALDITA','EL JEFE DE ME
 function fmt(n){return String(n).padStart(6,'0')}
 function beep(f=440,d=.06,type='square'){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}catch(e){}}
 function updateHud(){scoreEl.textContent=fmt(score);worldEl.textContent=String(world).padStart(2,'0')+' / 05';livesEl.textContent='♥ '.repeat(lives).trim()||'—';bestEl.textContent=fmt(best);missionEl.textContent=world===5?'Misión: derrotar al Burocratón':'Misión: ordenar el operativo '+world}
-function start(){score=0;lives=3;world=1;special=0;newLevel();state='playing';overlay.classList.add('hidden');overlay.style.display='none';pauseOverlay.classList.add('hidden');resultOverlay.classList.add('hidden');updateHud();draw();beep(600,.12)}
+function start(){keys={};score=0;lives=3;world=1;special=0;newLevel();state='playing';overlay.classList.add('hidden');overlay.style.display='none';pauseOverlay.classList.add('hidden');resultOverlay.classList.add('hidden');updateHud();draw();beep(600,.12)}
 function newLevel(){frame=0;levelClear=0;shots=[];particles=[];player={x:460,y:480,vx:0,vy:0,w:34,h:44,dir:1,on:false};enemies=[];let count=world===5?1:4+world;for(let i=0;i<count;i++){let p=platformsBase[(i%5)+1];enemies.push(makeEnemy(i,world===5&&i===0,p[0]+60+(i*65)%p[2],world===5))}updateHud()}
 function makeEnemy(i,kind,x,boss=false){return{x,y:boss?430:390+(i%2)*20,vx:(i%2?1:-1)*(1.15+world*.12),vy:0,w:boss?104:34,h:boss?92:40,hp:boss?8:1,boss,trapped:0,dead:false,platform:0,color:boss?'#e35b6b':citizens[(i+world)%citizens.length][1],name:boss?bossNames[world-1]:citizens[(i+world)%citizens.length][0],jump:Math.random()*80}}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -40,7 +40,7 @@ enemies.forEach(e=>{if(e.dead)return;if(e.trapped>0){e.trapped--;if(e.trapped===
 particles.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.12;q.life--});particles=particles.filter(q=>q.life>0);
 if(enemies.every(e=>e.dead)){levelClear++;if(levelClear>55){if(world<5){world++;newLevel();beep(880,.2)}else end(true)}}updateHud()}
 function end(win){state='result';if(score>best){best=score;localStorage.setItem('dniBobbleBest',best)}bestEl.textContent=fmt(best);document.getElementById('resultTitle').textContent=win?'¡OPERATIVO COMPLETADO!':'¡SE CAYÓ EL SISTEMA!';document.getElementById('resultText').textContent=win?`Derrotaste al Burocratón y salvaste el Registro Civil. Puntaje: ${fmt(score)}.`:`Te quedaste sin vidas. Puntaje: ${fmt(score)}. ¡El próximo operativo sale mejor!`;resultOverlay.classList.remove('hidden');beep(win?900:100,.35,win?'triangle':'sawtooth')}
-function loop(){update();draw();requestAnimationFrame(loop)}
+function loop(){try{update();draw()}catch(err){console.error('DNI BOBBLE runtime:',err);state='error';const box=document.getElementById('resultOverlay');document.getElementById('resultTitle').textContent='ERROR DEL JUEGO';document.getElementById('resultText').textContent='Se produjo un error. Recargá la aplicación.';box.classList.remove('hidden')}requestAnimationFrame(loop)}
 const menuChoices=[...document.querySelectorAll('.menu-choice')];
 function setMenuFocus(){menuChoices.forEach((b,i)=>{b.classList.toggle('selected',i===menuIndex);});if(state==='title'&&menuChoices[menuIndex])menuChoices[menuIndex].focus({preventScroll:true});}
 document.getElementById('helpBtn').onclick=()=>{const el=document.getElementById('helpText');el.classList.toggle('hidden');};
@@ -52,10 +52,26 @@ if(state==='title'&&(k==='arrowdown'||k==='arrowright'||k==='arrowup'||k==='arro
 if(state==='title'&&(k==='enter'||k===' ')){e.preventDefault();menuChoices[menuIndex]?.click();return}
 if((k==='enter'||k===' ')&&state==='title'){e.preventDefault();start();return}if(['arrowleft','arrowright','arrowup',' ','z','x'].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')keys.left=true;if(k==='arrowright'||k==='d')keys.right=true;if(k===' '||k==='arrowup'||k==='w')keys.jump=true;if(k==='z')keys.dni=true;if(k==='x')keys.pass=true;if(k==='escape'&&state==='playing'){state='paused';pauseOverlay.classList.remove('hidden')}});
 window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')keys.left=false;if(k==='arrowright'||k==='d')keys.right=false;if(k===' '||k==='arrowup'||k==='w')keys.jump=false;if(k==='z')keys.dni=false;if(k==='x')keys.pass=false});
-document.querySelectorAll('.control-btn').forEach(b=>{let key=b.dataset.key;const down=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}keys[key]=true};const up=e=>{e.preventDefault();keys[key]=false};b.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,up));b.addEventListener('contextmenu',e=>e.preventDefault())});
+// Controles táctiles independientes: cada botón conserva su propio estado.
+const controlButtons=[...document.querySelectorAll('.control-btn')];
+function pressControl(key){keys[key]=true}
+function releaseControl(key){keys[key]=false}
+controlButtons.forEach(b=>{
+ const key=b.dataset.key;
+ b.style.touchAction='none';
+ b.addEventListener('pointerdown',e=>{e.preventDefault();pressControl(key);try{b.setPointerCapture(e.pointerId)}catch(_){}},{passive:false});
+ b.addEventListener('pointerup',e=>{e.preventDefault();releaseControl(key)},{passive:false});
+ b.addEventListener('pointercancel',()=>releaseControl(key));
+ b.addEventListener('lostpointercapture',()=>releaseControl(key));
+ // Fallback explícito para WebViews/navegadores Android que no entregan PointerEvents correctamente.
+ b.addEventListener('touchstart',e=>{e.preventDefault();pressControl(key)},{passive:false});
+ b.addEventListener('touchend',e=>{e.preventDefault();releaseControl(key)},{passive:false});
+ b.addEventListener('touchcancel',()=>releaseControl(key),{passive:false});
+ b.addEventListener('mousedown',e=>{e.preventDefault();pressControl(key)});
+ b.addEventListener('mouseup',()=>releaseControl(key));
+ b.addEventListener('mouseleave',()=>releaseControl(key));
+});
 document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('touchstart',e=>{if(e.target.closest('.controls'))e.preventDefault()},{passive:false});
-document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};if(state==='playing'){state='paused';pauseOverlay.classList.remove('hidden')}}});
 updateHud();loop();
