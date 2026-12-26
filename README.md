@@ -1,20 +1,16 @@
-# DNI BOBBLE V21.0 – COMBATE Y POWER-UPS
+# DNI BOBBLE V22.0 – IA AGRESIVA Y VIDAS
 
-## Cambios
-- Multiplicador de DNI permanente limitado a x3.
-- Nuevo poder de velocidad de disparo acumulable hasta nivel 5; desde nivel 3 lanza ráfagas dobles y en nivel 5 ráfagas triples.
-- Eliminado el power-up explosivo.
-- Escudo de un impacto; salto evolutivo permanente; velocidad y congelación temporales.
-- Enemigos básicos: dos impactos para quedar atrapados y otros dos para derrotarlos.
-- Enemigos a distancia disparan con mayor frecuencia.
-- Oleadas encadenadas sin pausa entre una y otra.
-- Caída de power-ups reducida al 25%; corazones de vida con caída adicional del 9,5%.
-- Recoger un corazón recupera una vida (máximo cinco) y restaura la salud del agente.
-- Al derrotar un jefe se recuperan tres vidas y la salud del agente.
-- Disparos en cuatro direcciones cardinales; joystick arriba/abajo/izquierda/derecha orienta el disparo, B sigue siendo el único salto.
+Actualización completa basada en V21.0.
 
-## Publicación
-Reemplazar todo el contenido publicado en GitHub Pages por los archivos de este paquete. No mezclar archivos de versiones anteriores.
+## Cambios principales
+- Cada contacto válido con un enemigo o jefe descuenta inmediatamente un corazón. El escudo absorbe un golpe sin descontar vida.
+- Se conserva una breve ventana de invulnerabilidad tras el impacto para evitar que una sola colisión reste varios corazones en frames consecutivos. El agente recibe retroceso para separarlo del atacante.
+- Los enemigos eligen plataformas con preferencia por el nivel del jugador, saltan para alcanzar plataformas superiores y se dejan caer para perseguirlo hacia niveles inferiores.
+- Los enemigos de distancia atacan con mayor frecuencia y los jefes reducen sus tiempos entre ataques, especialmente en fases avanzadas.
+- Los enemigos tienen un 14% de probabilidad de soltar un corazón. Los jefes derrotados restauran tres corazones y la salud completa.
+
+## Instalación
+Reemplazar el contenido completo del repositorio GitHub Pages por los archivos de este ZIP. No mezclar carpetas de versiones anteriores.
 
 ## Validación
-La sintaxis de JavaScript y Service Worker y la integridad del ZIP fueron comprobadas. Hace falta validar controles, colisiones y balance en Android real.
+Se verificaron la sintaxis de JavaScript y Service Worker, los recursos referenciados y la integridad del ZIP. La prueba táctil y de equilibrio debe completarse en un dispositivo Android real.
