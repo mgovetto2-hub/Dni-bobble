@@ -1,18 +1,15 @@
-# DNI BOBBLE V17.0 · ARCADE EVOLUTION
+# DNI BOBBLE V18.0 – CONTROL TÁCTIL Y CAOS ESPECIAL
 
-## Gran actualización de jugabilidad
-- Stages normales más largos, con oleadas escalonadas y pausas breves entre grupos.
-- Cantidad de enemigos progresiva: el stage inicial ya supera los tres rivales y la campaña llega a oleadas de hasta 24 enemigos.
-- Cinco fondos ilustrados propios, uno por mundo, más variaciones visuales ligeras entre stages.
-- Power-ups con 42% de probabilidad de caída.
-- Multiplicador DNI acumulable hasta x12, con abanico de disparos ampliado.
-- Salto mejorable: doble, triple y cuádruple salto al recoger el mismo poder repetidamente.
-- Escudo acumulable hasta tres impactos; explosivo con tres niveles; velocidad y congelación extienden su duración al acumularse.
-- Enemigos con distinta resistencia: colado/corredor 1, saltarín/gestor 2, tanque 3; en stages avanzados algunas clases ganan resistencia adicional. Los jefes mantienen una barra de vida muy superior.
-- Se mantiene el contenido de campaña, agentes, poderes, mapa y logros.
+## Novedades
+- Joystick circular analógico: arrastrá el dedo en la dirección deseada; diagonales combinan desplazamiento y salto.
+- Pasaporte con recarga automática de 7 segundos.
+- Nuevos enemigos: Dividido (se fragmenta en dos colados), Perseguidor (más veloz) y Escolta (ataque a distancia).
+- Se mantienen los cinco mundos, fondos, stages, oleadas, poderes y jefes de V17.
 
 ## Publicación
-Reemplazar el contenido del repositorio por el contenido de este ZIP. Mantener todas las carpetas de recursos incluidas. La PWA continúa funcionando offline.
+Reemplazá el contenido del repositorio GitHub Pages por todos los archivos y carpetas de este ZIP. No mezcles archivos de versiones anteriores. La PWA detectará la nueva versión mediante el service worker.
 
-## Pruebas realizadas
-Validación sintáctica de game.js y sw.js, comprobación de referencias de assets y test de integridad del ZIP. No equivale a una prueba real de juego en Android.
+## Controles
+- Joystick: deslizá el dedo hacia izquierda/derecha; arriba salta; abajo + salto permite atravesar plataformas.
+- A: DNI. B: salto. C: Pasaporte, recarga automática de 7 segundos.
+- START y PAUSA. Los botones de acción mantienen multitouch.
