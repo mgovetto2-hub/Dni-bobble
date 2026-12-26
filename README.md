@@ -1,18 +1,16 @@
-# DNI BOBBLE V13.0 — Operativo Arcade
+# DNI BOBBLE V13.1 — Actualizador integrado
 
-## Actualización mayor: mundos, jefes y progresión
-
-- Cinco distribuciones de plataformas distintas, una por mundo.
-- Cinco jefes diferenciados: Jefe del Registro, Impresora Maldita, Director de Archivos, Guardián de Expedientes y Ministro del Caos.
-- Cuatro ilustraciones nuevas de jefes en `boss_worlds/`; el primer jefe conserva su sprite animado original.
-- Patrones de ataque distintos: disparos, lluvia de papel, abanicos de expedientes, barrido de escritorio y sello de rechazo.
-- Ataques con avisos visuales para permitir reaccionar.
-- Vida y fases progresivas por jefe.
-- Conserva agentes, enemigos, sprites, combos, objetos, controles multitáctiles y física de V11.
-- PWA offline con caché V13.0.
+## Novedad
+- Botón **Actualizar** dentro del juego.
+- Comprobación automática al abrir.
+- Descubrimiento de nuevas versiones mediante `version.json` y actualización del Service Worker.
+- Aviso para instalar la actualización; reinicio controlado al activar la nueva caché.
+- La partida no se interrumpe automáticamente: la actualización se aplica al aceptar.
 
 ## Publicación
-Subir todo el contenido de esta carpeta a la raíz del repositorio GitHub Pages, incluyendo `agent_frames/`, `specialist_frames/`, `enemy_frames/`, `boss_frames/` y `boss_worlds/`.
+Subir todo el contenido de esta carpeta a la raíz del repositorio GitHub Pages. Mantener todas las carpetas de recursos: `agent_frames/`, `specialist_frames/`, `enemy_frames/`, `boss_frames/`, `boss_worlds/`.
 
-## Controles
-Cruceta: movimiento. A: DNI. B: salto. C: Pasaporte. START y PAUSA.
+## Uso
+Publicá la siguiente versión cambiando `version` en `version.json` y el identificador `CACHE`/`VERSION` en `sw.js`. Actualizá también los nombres de versión visibles y referencias de recursos si corresponde. En el juego, tocar **Actualizar** para buscarla; si el navegador encuentra un Service Worker nuevo, tocar **Actualizar ahora**.
+
+Nota: GitHub Pages no puede cambiar los archivos de una instalación por sí mismo. El dispositivo necesita conexión para descargar una publicación nueva. El sistema conserva el funcionamiento offline con los recursos ya almacenados.

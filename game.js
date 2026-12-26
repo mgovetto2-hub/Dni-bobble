@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),W=960,H=600,$=id=>document.getElementById(id);
-const VERSION='13.0';
+const VERSION='13.1';
 const bossFrames={idle:[],walk:[],attack:[],damage:[]};
 const agentFrames=[];
 for(let i=0;i<16;i++){const img=new Image();img.src=`./agent_frames/frame_${i}.png?v=12.1`;agentFrames.push(img)}

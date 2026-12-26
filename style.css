@@ -76,3 +76,6 @@ html,body{position:fixed;inset:0;overflow:hidden!important;touch-action:none!imp
 #game{image-rendering:auto}
 .version-tag{background:#183b63}
 @media(max-width:520px){.agent-card{padding:6px 3px}.agent-card span{font-size:24px}.agent-card b{font-size:9px}.agent-card small{font-size:8px}}
+
+.update-notice{position:relative;z-index:30;margin:6px auto;padding:9px 12px;max-width:960px;border:1px solid #4cc9a6;border-radius:12px;background:#102b3b;color:#eafff8;display:flex;align-items:center;gap:10px;font:600 13px system-ui}
+.update-notice[hidden]{display:none}.update-notice span{flex:1}.update-notice button{border:0;border-radius:8px;padding:8px 11px;background:#39c99b;color:#08251d;font-weight:800}.update-notice #dismissUpdateBtn{background:transparent;color:inherit;font-size:20px;padding:2px 7px}
