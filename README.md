@@ -1,22 +1,15 @@
-# DNI BOBBLE V19.0 – CONTROL TÁCTIL Y CAOS ESPECIAL
+# DNI BOBBLE V20.0 – COMBATE DINÁMICO
 
-## Novedades
-- Joystick circular analógico: arrastrá el dedo en la dirección deseada; diagonales combinan desplazamiento y salto.
-- Pasaporte con recarga automática de 7 segundos.
-- Nuevos enemigos: Dividido (se fragmenta en dos colados), Perseguidor (más veloz) y Escolta (ataque a distancia).
-- Se mantienen los cinco mundos, fondos, stages, oleadas, poderes y jefes de V17.
+## Cambios
+- IA de enemigos con patrullaje, decisiones de plataforma, aproximación, retirada, persecución y ataques independientes.
+- Joystick: izquierda/derecha para desplazamiento; orientación en ocho direcciones para disparos. Arriba ya no salta. El botón B es el único salto.
+- DNI y Pasaporte disparan en la dirección del joystick; Pasaporte conserva su recarga automática de 7 segundos.
+- Multiplicador DNI limitado a x5 y salto evolutivo permanente. Escudo de un impacto. Explosión, velocidad y congelación temporales.
+- Caída de power-ups reducida al 30%.
+- Animaciones para los cinco jefes, incluidos cuatro nuevos juegos de poses para jefes 2–5, con ataques, impactos y efectos.
+- Controles ligeramente elevados para mejorar el espacio inferior en teléfonos.
 
 ## Publicación
-Reemplazá el contenido del repositorio GitHub Pages por todos los archivos y carpetas de este ZIP. No mezcles archivos de versiones anteriores. La PWA detectará la nueva versión mediante el service worker.
+Reemplazar todos los archivos del repositorio por el contenido de este ZIP. No mezclar carpetas de versiones anteriores.
 
-## Controles
-- Joystick: deslizá el dedo hacia izquierda/derecha; arriba salta; abajo + salto permite atravesar plataformas.
-- A: DNI. B: salto. C: Pasaporte, recarga automática de 7 segundos.
-- START y PAUSA. Los botones de acción mantienen multitouch.
-
-
-## V19.0 – Animaciones
-- Nuevos sprites animados para Dividido, Perseguidor y Escolta en `enemy_frames/`.
-- Rediseño del primer jefe El Director con secuencias idle, caminar, preparación/ataque, daño y derrota en `boss_frames/`.
-- Jefes 2–5 reciben animación de movimiento, pulso de ataque, efectos de impacto y reacción visual.
-- Se mantienen los recursos y sistemas anteriores.
+Validaciones de entrega: sintaxis JavaScript/service worker, referencias de assets y estructura ZIP. La prueba real de tacto, dificultad y rendimiento debe realizarse en Android.
