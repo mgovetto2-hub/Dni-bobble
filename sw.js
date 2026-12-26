@@ -1,4 +1,4 @@
-const CACHE = 'dni-bobble-v12-1-0';
+const CACHE = 'dni-bobble-v13-0-0';
 const ASSETS = [];
 for (const mode of ['idle', 'walk']) for (let i = 0; i < 6; i++) ASSETS.push(`./boss_frames/${mode}_${i}.png?v=12.1`);
 for (let i = 0; i < 4; i++) ASSETS.push(`./boss_frames/attack_${i}.png?v=12.1`);

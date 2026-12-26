@@ -1,4 +1,4 @@
-# DNI BOBBLE V12.1 — Operativo Arcade
+# DNI BOBBLE V13.0 — Operativo Arcade
 
 ## Actualización mayor: mundos, jefes y progresión
 
@@ -9,7 +9,7 @@
 - Ataques con avisos visuales para permitir reaccionar.
 - Vida y fases progresivas por jefe.
 - Conserva agentes, enemigos, sprites, combos, objetos, controles multitáctiles y física de V11.
-- PWA offline con caché V12.1.
+- PWA offline con caché V13.0.
 
 ## Publicación
 Subir todo el contenido de esta carpeta a la raíz del repositorio GitHub Pages, incluyendo `agent_frames/`, `specialist_frames/`, `enemy_frames/`, `boss_frames/` y `boss_worlds/`.

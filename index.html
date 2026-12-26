@@ -13,7 +13,7 @@
 <body>
 <main class="shell">
   <header class="top">
-    <div class="brand"><button id="homeBtn" class="logo" type="button" aria-label="Volver al inicio">DNI</button><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small><span class="version-tag">v12.1</span></div></div>
+    <div class="brand"><button id="homeBtn" class="logo" type="button" aria-label="Volver al inicio">DNI</button><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small><span class="version-tag">v13.0</span></div></div>
     <div class="top-actions"><button id="soundBtn" class="small-btn" aria-label="Activar o silenciar sonido">🔊</button><button id="installBtn" class="small-btn" hidden>＋ Instalar</button></div>
   </header>
   <section class="game-wrap">
@@ -40,7 +40,7 @@
           <p>Capturá ciudadanos con tu <b>DNI</b>, activá el <b>Pasaporte</b> para despejar la oficina y superá los 25 stages y cinco jefes.</p>
           <div class="menu-actions"><button id="startBtn" class="main-btn menu-choice" data-menu="0">▶ NUEVO OPERATIVO</button><button id="continueBtn" class="secondary-btn menu-choice" hidden>↻ CONTINUAR DESDE EL ÚLTIMO STAGE</button><button id="helpBtn" class="menu-choice secondary-btn" data-menu="1">CONTROLES TÁCTILES</button></div>
           <p class="hint">Usá la cruceta y los botones A (DNI), B (salto) y C (Pasaporte). Podés combinarlos al mismo tiempo.</p>
-          <p class="tiny">UN JUGADOR · HD CARTOON · 2 AGENTES · v12.1</p><p id="helpText" class="help-text hidden">Cruceta: moverte y subir/bajar · A: lanzar DNI · B: saltar · C: Pasaporte · START: iniciar · PAUSA: detener. Multitouch habilitado.</p><p class="menu-hint">Elegí tu agente y tocá COMENZAR OPERATIVO.</p>
+          <p class="tiny">UN JUGADOR · HD CARTOON · 2 AGENTES · v13.0</p><p id="helpText" class="help-text hidden">Cruceta: moverte y subir/bajar · A: lanzar DNI · B: saltar · C: Pasaporte · START: iniciar · PAUSA: detener. Multitouch habilitado.</p><p class="menu-hint">Elegí tu agente y tocá COMENZAR OPERATIVO.</p>
         </div>
       </div>
       <div id="pauseOverlay" class="overlay hidden"><div class="panel compact"><h2>PAUSA</h2><p>El operativo está en pausa.</p><button id="resumeBtn" class="main-btn">CONTINUAR</button></div></div>
@@ -58,11 +58,11 @@
         <button class="control-btn action-c" data-key="pass" aria-label="C: pasaporte"><b>C</b><small>PASAP.</small></button>
       </div>
     </div>
-    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><span class="version-foot">DNI BOBBLE · v12.1</span></div>
+    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><span class="version-foot">DNI BOBBLE · v13.0</span></div>
   </section>
   <footer>Hecho para sobrevivir a cualquier fila. <span>© DNI BOBBLE · ARCADE</span></footer>
 </main>
-<script src="game.js?v=12.1"></script>
+<script src="game.js?v=13.0"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 let deferredPrompt; const installBtn=document.getElementById('installBtn');
