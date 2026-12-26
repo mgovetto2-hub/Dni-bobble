@@ -1,16 +1,18 @@
-# DNI BOBBLE V11.0 – Arcade Evolucionado
+# DNI BOBBLE V12.0 — Operativo Arcade
 
-## Instalación
-Subir TODO el contenido de esta carpeta a la raíz del repositorio GitHub Pages, conservando estas carpetas: `boss_frames/`, `agent_frames/`, `specialist_frames/` y `enemy_frames/`.
+## Actualización mayor: mundos, jefes y progresión
 
-## Mejoras principales
-- Sprites animados para el agente clásico y un segundo agente visualmente diferenciado.
-- Sprites animados para Colado, Corredor, Saltarín y Gestor; Tanque con dibujo vectorial pesado propio.
-- Animaciones de espera, caminata, salto y lanzamiento de DNI.
-- Cinco mundos con paletas y decoración ambiental diferenciadas.
-- Sistema de combos y recompensas (DNI, carga de Pasaporte y escudo).
-- Efectos de sonido sintetizados con Web Audio y botón de silencio funcional.
-- Precarga offline de todos los sprites y caché V11.0.
-- Se conservan física, plataformas, 25 stages, jefes y controles multitáctiles.
+- Cinco distribuciones de plataformas distintas, una por mundo.
+- Cinco jefes diferenciados: Jefe del Registro, Impresora Maldita, Director de Archivos, Guardián de Expedientes y Ministro del Caos.
+- Cuatro ilustraciones nuevas de jefes en `boss_worlds/`; el primer jefe conserva su sprite animado original.
+- Patrones de ataque distintos: disparos, lluvia de papel, abanicos de expedientes, barrido de escritorio y sello de rechazo.
+- Ataques con avisos visuales para permitir reaccionar.
+- Vida y fases progresivas por jefe.
+- Conserva agentes, enemigos, sprites, combos, objetos, controles multitáctiles y física de V11.
+- PWA offline con caché V12.0.
 
-El sonido se activa después de iniciar el juego, según las restricciones de audio de los navegadores móviles.
+## Publicación
+Subir todo el contenido de esta carpeta a la raíz del repositorio GitHub Pages, incluyendo `agent_frames/`, `specialist_frames/`, `enemy_frames/`, `boss_frames/` y `boss_worlds/`.
+
+## Controles
+Cruceta: movimiento. A: DNI. B: salto. C: Pasaporte. START y PAUSA.
