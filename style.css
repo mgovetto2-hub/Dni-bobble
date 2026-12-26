@@ -79,3 +79,20 @@ html,body{position:fixed;inset:0;overflow:hidden!important;touch-action:none!imp
 
 .update-notice{position:relative;z-index:30;margin:6px auto;padding:9px 12px;max-width:960px;border:1px solid #4cc9a6;border-radius:12px;background:#102b3b;color:#eafff8;display:flex;align-items:center;gap:10px;font:600 13px system-ui}
 .update-notice[hidden]{display:none}.update-notice span{flex:1}.update-notice button{border:0;border-radius:8px;padding:8px 11px;background:#39c99b;color:#08251d;font-weight:800}.update-notice #dismissUpdateBtn{background:transparent;color:inherit;font-size:20px;padding:2px 7px}
+
+
+/* V14.0 · campaña y mapa de stages */
+.map-panel{width:min(720px,98%)!important;max-height:calc(100% - 10px)!important}.stage-map-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;text-align:left;margin:10px 0}.map-world{min-width:0;background:#12264b;border:1px solid #3d5d91;border-radius:9px;padding:7px}.map-world h3{font-size:clamp(8px,1.2vw,11px);line-height:1.2;min-height:27px;margin:0 0 6px;color:#9deaff}.map-stages{display:grid;grid-template-columns:repeat(1,1fr);gap:5px}.stage-tile{min-height:34px;border:1px solid #5c78ad;border-radius:7px;background:#243c6c;color:#fff;font-weight:1000;font-size:12px}.stage-tile.unlocked{background:linear-gradient(135deg,#246a87,#244c7b);border-color:#74dff5}.stage-tile.boss-tile.unlocked{background:linear-gradient(135deg,#8c4b42,#533c72);border-color:#ffd16c;color:#ffe9a5}.stage-tile.locked{opacity:.35;filter:grayscale(1)}.stage-tile:disabled{cursor:not-allowed}.map-panel>p{font-size:11px!important}@media(max-width:520px){.stage-map-grid{gap:4px}.map-world{padding:4px}.map-world h3{font-size:7px;min-height:28px}.stage-tile{min-height:29px;font-size:10px}.map-panel{padding:8px!important}}
+
+/* V16.0 · perfil local y archivo de logros */
+.achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;text-align:center}
+.achievement-card{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:112px;padding:9px 6px;border:1px solid #53658a;border-radius:10px;background:#14213e;color:#8293b5;opacity:.72}
+.achievement-card.earned{opacity:1;border-color:#f3d36d;background:linear-gradient(145deg,#254a70,#473c67);color:#fff;box-shadow:0 0 12px #f3d36d25}
+.achievement-card span{font-size:26px;filter:grayscale(1)}.achievement-card.earned span{filter:none}
+.achievement-card b{font-size:10px;line-height:1.15}.achievement-card small{font-size:9px;line-height:1.2;color:#c1cce1}.achievement-card em{margin-top:auto;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.5px;color:#7d8eae}.achievement-card.earned em{color:#ffe58b}
+.achievement-toast{position:absolute;z-index:60;top:12%;left:50%;transform:translateX(-50%);width:min(92%,430px);padding:12px 16px;border:2px solid #ffe17a;border-radius:12px;background:linear-gradient(120deg,#173e65,#523b68);color:#fff;text-align:center;font-weight:1000;font-size:clamp(11px,2vw,16px);box-shadow:0 8px 26px #0008;pointer-events:none}
+.achievement-toast.hidden{display:none!important}
+@media(max-width:520px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.achievement-card{min-height:98px;padding:7px 4px}.achievement-card span{font-size:22px}}
+
+/* V16 career profile */
+.career-panel{width:min(680px,98%)!important;max-height:calc(100% - 10px)!important;overflow:auto}.career-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;text-align:left}.career-stat{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid #47638f;border-radius:10px;background:linear-gradient(145deg,#14294d,#1d3159);min-width:0}.career-stat b{font-size:clamp(17px,3vw,25px);color:#ffe08a;overflow-wrap:anywhere}.career-stat span{font-size:9px;font-weight:900;letter-spacing:.5px;color:#b8c9e7}@media(max-width:520px){.career-stats{gap:5px}.career-stat{padding:7px}.career-stat span{font-size:8px}}

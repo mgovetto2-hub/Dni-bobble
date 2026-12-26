@@ -1,6 +1,7 @@
-const VERSION = '13.1';
+const VERSION = '17.0';
 const CACHE = 'dni-bobble-v' + VERSION;
 const ASSETS = [];
+for(let i=1;i<=5;i++) ASSETS.push(`./worlds/world${i}.jpg`);
 for (const mode of ['idle','walk']) for(let i=0;i<6;i++) ASSETS.push(`./boss_frames/${mode}_${i}.png`);
 for(let i=0;i<4;i++) ASSETS.push(`./boss_frames/attack_${i}.png`);
 for(let i=0;i<3;i++) ASSETS.push(`./boss_frames/damage_${i}.png`);

@@ -1,16 +1,18 @@
-# DNI BOBBLE V13.1 — Actualizador integrado
+# DNI BOBBLE V17.0 · ARCADE EVOLUTION
 
-## Novedad
-- Botón **Actualizar** dentro del juego.
-- Comprobación automática al abrir.
-- Descubrimiento de nuevas versiones mediante `version.json` y actualización del Service Worker.
-- Aviso para instalar la actualización; reinicio controlado al activar la nueva caché.
-- La partida no se interrumpe automáticamente: la actualización se aplica al aceptar.
+## Gran actualización de jugabilidad
+- Stages normales más largos, con oleadas escalonadas y pausas breves entre grupos.
+- Cantidad de enemigos progresiva: el stage inicial ya supera los tres rivales y la campaña llega a oleadas de hasta 24 enemigos.
+- Cinco fondos ilustrados propios, uno por mundo, más variaciones visuales ligeras entre stages.
+- Power-ups con 42% de probabilidad de caída.
+- Multiplicador DNI acumulable hasta x12, con abanico de disparos ampliado.
+- Salto mejorable: doble, triple y cuádruple salto al recoger el mismo poder repetidamente.
+- Escudo acumulable hasta tres impactos; explosivo con tres niveles; velocidad y congelación extienden su duración al acumularse.
+- Enemigos con distinta resistencia: colado/corredor 1, saltarín/gestor 2, tanque 3; en stages avanzados algunas clases ganan resistencia adicional. Los jefes mantienen una barra de vida muy superior.
+- Se mantiene el contenido de campaña, agentes, poderes, mapa y logros.
 
 ## Publicación
-Subir todo el contenido de esta carpeta a la raíz del repositorio GitHub Pages. Mantener todas las carpetas de recursos: `agent_frames/`, `specialist_frames/`, `enemy_frames/`, `boss_frames/`, `boss_worlds/`.
+Reemplazar el contenido del repositorio por el contenido de este ZIP. Mantener todas las carpetas de recursos incluidas. La PWA continúa funcionando offline.
 
-## Uso
-Publicá la siguiente versión cambiando `version` en `version.json` y el identificador `CACHE`/`VERSION` en `sw.js`. Actualizá también los nombres de versión visibles y referencias de recursos si corresponde. En el juego, tocar **Actualizar** para buscarla; si el navegador encuentra un Service Worker nuevo, tocar **Actualizar ahora**.
-
-Nota: GitHub Pages no puede cambiar los archivos de una instalación por sí mismo. El dispositivo necesita conexión para descargar una publicación nueva. El sistema conserva el funcionamiento offline con los recursos ya almacenados.
+## Pruebas realizadas
+Validación sintáctica de game.js y sw.js, comprobación de referencias de assets y test de integridad del ZIP. No equivale a una prueba real de juego en Android.
