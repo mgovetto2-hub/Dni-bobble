@@ -1,15 +1,15 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),W=960,H=600,$=id=>document.getElementById(id);
-const VERSION='34.0';
+const VERSION='35.0';
 const bossFrames={idle:[],walk:[],attack:[],damage:[]};
 const worldBossFrames=Array.from({length:5},()=>({idle:[],walk:[],attack:[],damage:[]}));
 const agentFrames=[];
 for(let i=0;i<16;i++){const img=new Image();img.src=`./agent_frames/frame_${i}.png?v=33.0`;agentFrames.push(img)}
 const specialistFrames={idle:[],walk:[],jump:[],throw:[]},enemyFrames=Array.from({length:4},()=>[]),specialEnemyFrames=Array.from({length:3},()=>[]),boss1Frames={idle:[],walk:[],attack:[],damage:[],defeat:[]};
 for(const mode of Object.keys(specialistFrames))for(let i=0;i<4;i++){const img=new Image();img.src=`./specialist_frames/${mode}_${i}.png?v=34.0`;specialistFrames[mode].push(img)}
-for(let t=0;t<4;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_frames/type${t}_${i}.png?v=15.0`;enemyFrames[t].push(img)}
+for(let t=0;t<4;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_frames/type${t}_${i}.png?v=35.0`;enemyFrames[t].push(img)}
 for(const mode of Object.keys(bossFrames)){const count=mode==='idle'||mode==='walk'?6:mode==='attack'?4:3;for(let i=0;i<count;i++){const img=new Image();img.src=`./boss_frames/${mode}_${i}.png?v=19.0`;bossFrames[mode].push(img)}}
-for(let t=0;t<3;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_frames/${['dividido','perseguidor','escolta'][t]}_${i}.png?v=19.0`;specialEnemyFrames[t].push(img)}
+for(let t=0;t<3;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_frames/${['dividido','perseguidor','escolta'][t]}_${i}.png?v=35.0`;specialEnemyFrames[t].push(img)}
 for(const mode of Object.keys(boss1Frames)){const count={idle:4,walk:6,attack:6,damage:3,defeat:6}[mode];for(let i=0;i<count;i++){const img=new Image();img.src=`./boss_frames/boss1_${mode}_${i}.png?v=19.0`;boss1Frames[mode].push(img)}}
 for(let w=1;w<5;w++)for(const mode of ['idle','walk','attack','damage'])for(let i=0;i<4;i++){const img=new Image();img.src=`./boss_frames/world${w+1}_${mode}_${i}.png?v=20.0`;worldBossFrames[w][mode].push(img)}
 

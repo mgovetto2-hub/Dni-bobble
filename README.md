@@ -1,15 +1,15 @@
-# DNI BOBBLE V34.0 — SPECIALIST ART REBORN
+# DNI BOBBLE V35.0 — ENEMY ART REBORN
 
-Segunda entrega de renovación artística real: reemplaza los 16 sprites del Agente Especialista por una secuencia ilustrada coherente y conectada al sistema de animación.
+Renovación visual de los siete arquetipos de enemigos animados. Se reemplazaron los cuatro frames de los cuatro enemigos normales y los cuatro frames de los tres enemigos especiales: Colado, Corredor, Saltarín, Gestor, Dividido, Perseguidor y Escolta. Se mantienen las dimensiones de sprites y los nombres de archivo que consume el motor.
 
-## Archivos gráficos
-En `specialist_frames/`:
-- `idle_0.png` a `idle_3.png`: espera.
-- `walk_0.png` a `walk_3.png`: carrera.
-- `jump_0.png` a `jump_3.png`: salto y aterrizaje.
-- `throw_0.png` a `throw_3.png`: lanzamiento de DNI.
+## Actualizar desde V34.0
 
-## Instalación
-Reemplazar `game.js`, `index.html`, `sw.js`, `version.json`, `README.md` y los 16 PNG de `specialist_frames/`. Conservar todos los demás archivos y carpetas.
+Extraé el ZIP incremental sobre la carpeta publicada y permití reemplazar los archivos existentes. Se reemplazan `game.js`, `index.html`, `sw.js`, `version.json`, `README.md` y los 28 PNG de `enemy_frames/`. No se agregan carpetas nuevas. Conservá el resto de las carpetas y archivos de V34.0 sin cambios.
 
-El Agente Clásico renovado de V33.0 permanece intacto. Enemigos, jefes y escenarios quedan para las siguientes fases.
+## Caché
+
+La versión de la app y del service worker se actualizó a 35.0; las rutas de sprites enemigos usan `?v=35.0` para evitar reutilizar imágenes antiguas del navegador.
+
+## Validación
+
+Se validó sintaxis de JavaScript y del service worker, integridad de los ZIP y presencia de los 28 sprites. No se realizó una prueba en dispositivo Android ni una publicación en GitHub Pages.
