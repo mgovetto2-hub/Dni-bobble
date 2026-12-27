@@ -1,15 +1,6 @@
-# DNI BOBBLE V37.0 — HEAVY & DRONE ART
+# DNI BOBBLE V39.0 — WORLD REBORN
 
-Actualización visual de los enemigos pesados y drones. Se incorporan cuatro frames animados para cada uno, integrados en el motor y precargados por el service worker.
+Renovación visual de los cinco escenarios: Registro Civil, Centro de Impresión, Archivo General, Administración y Ministerio del Caos. Se reemplazaron los cinco fondos panorámicos y se reforzó la iluminación ambiental temática.
 
-## Actualización incremental
-Reemplazar `game.js`, `index.html`, `sw.js`, `version.json` y `README.md`. Agregar/reemplazar los ocho PNG `enemy_frames/tank_0.png` a `tank_3.png` y `enemy_frames/drone_0.png` a `drone_3.png`. Conservar el resto del proyecto V35.0 sin cambios.
-
-
-V37.0 - BOSS ART REBORN: renovacion visual de los cinco jefes de mundo con sprites animados de reposo, movimiento, ataque y daño.
-
-
-## V38.0 - Arcade Combat FX
-- Added 16 transparent animated effect frames for DNI impacts, capture bubbles, defeat bursts and power-up pickups.
-- Integrated effects into projectile hits, enemy capture/defeat and reward collection.
-- Updated offline cache and version metadata to 38.0.
+## Instalación incremental
+Reemplazar `game.js`, `index.html`, `sw.js`, `version.json`, `README.md` y los cinco archivos `worlds/world1.jpg` a `worlds/world5.jpg`. Conservar el resto del proyecto V38.0.

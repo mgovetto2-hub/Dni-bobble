@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),W=960,H=600,$=id=>document.getElementById(id);
-const VERSION='38.0';
+const VERSION='39.0';
 const fxFrames=Array.from({length:4},()=>[]);
 for(let row=0;row<4;row++)for(let i=0;i<4;i++){const img=new Image();img.src=`./fx_frames/fx_${row}_${i}.png?v=38.0`;fxFrames[row].push(img)}
 let fxEffects=[];
@@ -19,7 +19,7 @@ for(let t=0;t<3;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_
 for(const mode of Object.keys(boss1Frames)){const count={idle:4,walk:6,attack:6,damage:3,defeat:6}[mode];for(let i=0;i<count;i++){const img=new Image();img.src=`./boss_frames/boss1_${mode}_${i}.png?v=37.0`;boss1Frames[mode].push(img)}}
 for(let w=1;w<5;w++)for(const mode of ['idle','walk','attack','damage'])for(let i=0;i<4;i++){const img=new Image();img.src=`./boss_frames/world${w+1}_${mode}_${i}.png?v=37.0`;worldBossFrames[w][mode].push(img)}
 
-const worldBackgrounds=[];for(let i=1;i<=5;i++){const im=new Image();im.src=`./worlds/world${i}.jpg?v=17.0`;worldBackgrounds.push(im)}
+const worldBackgrounds=[];for(let i=1;i<=5;i++){const im=new Image();im.src=`./worlds/world${i}.jpg?v=39.0`;worldBackgrounds.push(im)}
 let waveQueue=[],waveTimer=0,waveNumber=0,waveTotal=0,stageVariant=0;
 // V23/V24: combo chain state, arena event director and moving platform state.
 let eventClock=10,eventActive=0,eventKind='',eventAnnounce=0,eventCount=0,arenaClock=0,comboChainLock=false,platformBase=[];
@@ -94,6 +94,13 @@ if(im&&im.complete&&im.naturalWidth){ctx.drawImage(im,0,0,W,H);}else{const palet
 // Slight per-stage visual variation: lighting tint, floating papers and ambient marks.
 ctx.fillStyle=['rgba(75,180,220,.08)','rgba(150,110,255,.09)','rgba(90,170,120,.08)','rgba(180,130,240,.09)','rgba(255,130,70,.10)'][world];ctx.fillRect(0,0,W,H);
 for(let i=0;i<5+(stageVariant%3);i++){const x=(i*191+(stage*37)%170)%W,y=92+(i*67+stage*13)%350;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(frame*.012+i)*.08);ctx.fillStyle='rgba(255,250,220,.20)';ctx.fillRect(-7,-5,14,10);ctx.restore()}
+// V39: ambientación reforzada por mundo, con señales luminosas y motas temáticas.
+const v39Accents=['#62d8ff','#b68cff','#83e4b0','#d2a0ff','#ff9c79'];
+ctx.save();ctx.globalCompositeOperation='screen';
+const pulse=.5+.5*Math.sin(frame*.035);
+const halo=ctx.createRadialGradient(480,215,35,480,215,470);halo.addColorStop(0,`${v39Accents[world]}${Math.round(12+10*pulse).toString(16).padStart(2,'0')}`);halo.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,W,520);
+for(let i=0;i<10;i++){const x=(i*127+frame*(.18+(i%3)*.06))%(W+30)-15;const y=90+(i*47%330)+Math.sin(frame*.02+i)*9;ctx.globalAlpha=.10+.08*pulse;ctx.fillStyle=v39Accents[world];ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill();}
+ctx.restore();ctx.globalAlpha=1;
 // V27: dirección de arte arcade: capas atmosféricas, siluetas por mundo y luces volumétricas.
 ctx.save();
 const worldGlow=['rgba(55,205,255,.13)','rgba(165,115,255,.14)','rgba(100,225,170,.12)','rgba(190,135,255,.13)','rgba(255,125,85,.14)'][world];
