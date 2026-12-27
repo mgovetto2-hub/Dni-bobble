@@ -7,3 +7,9 @@ Reemplazar `game.js`, `index.html`, `sw.js`, `version.json` y `README.md`. Agreg
 
 
 V37.0 - BOSS ART REBORN: renovacion visual de los cinco jefes de mundo con sprites animados de reposo, movimiento, ataque y daño.
+
+
+## V38.0 - Arcade Combat FX
+- Added 16 transparent animated effect frames for DNI impacts, capture bubbles, defeat bursts and power-up pickups.
+- Integrated effects into projectile hits, enemy capture/defeat and reward collection.
+- Updated offline cache and version metadata to 38.0.

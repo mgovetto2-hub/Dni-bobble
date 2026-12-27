@@ -1,4 +1,4 @@
-const VERSION = '37.0';
+const VERSION = '38.0';
 const CACHE = 'dni-bobble-v' + VERSION;
 const ASSETS=[];
 for(let i=1;i<=5;i++)ASSETS.push(`./worlds/world${i}.jpg`);
@@ -13,6 +13,7 @@ for(let i=0;i<3;i++)ASSETS.push(`./boss_frames/damage_${i}.png`);
 for(const mode of ['idle','walk','attack','damage','defeat'])for(let i=0;i<({idle:4,walk:6,attack:6,damage:3,defeat:6}[mode]);i++)ASSETS.push(`./boss_frames/boss1_${mode}_${i}.png`);
 for(let w=2;w<=5;w++)for(const mode of ['idle','walk','attack','damage'])for(let i=0;i<4;i++)ASSETS.push(`./boss_frames/world${w}_${mode}_${i}.png`);
 for(const name of ['printer_maldita','director_archivos','guardian_expedientes','ministro_caos'])ASSETS.push(`./boss_worlds/${name}.png`);
+for(let row=0;row<4;row++)for(let i=0;i<4;i++)ASSETS.push(`./fx_frames/fx_${row}_${i}.png`);
 ASSETS.push('./enemy_frames/special_enemies_atlas.png','./boss_frames/boss1_design_reference.png','./visual_assets/character_effects_atlas.png');
 const FILES=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icon.svg','./jefe_registro.png','./version.json',...ASSETS];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(FILES.map(async url=>{try{const r=await fetch(url,{cache:'reload'});if(r.ok)await cache.put(url,r)}catch(_){}}))})()));
