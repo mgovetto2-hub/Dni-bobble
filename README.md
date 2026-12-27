@@ -1,26 +1,23 @@
-# DNI BOBBLE V32.0 · MEGA ARCADE EVOLUTION
+# DNI BOBBLE V33.0 — CHARACTER ART REBORN
 
-Actualización visual acumulativa construida sobre V27.0. Conserva la campaña, controles, físicas, IA, jefes, progresión y recursos existentes, e incorpora una capa coordinada de presentación arcade.
+## Objetivo de esta entrega
+Primera integración de arte de personaje redibujado directamente en el motor del juego. Se reemplazaron los 16 fotogramas del Agente Clásico por una secuencia ilustrada nueva y consistente.
 
-## Alcance visual
-1. Personajes: conserva sprites y estados actuales; añade tratamiento visual de escena y lectura de movimiento.
-2. Enemigos: conserva identidades y animaciones existentes; mejora su integración con la escena.
-3. Jefes: halos, lectura de presencia y énfasis visual durante ataques.
-4. Movimiento: mantiene las físicas probadas y las transiciones actuales.
-5. Mundos: color grading, capas de siluetas, parallax decorativo y partículas ambientales.
-6. Plataformas: líneas de luz y reflejos de borde.
-7. Proyectiles: conserva estelas y estilos de DNI/Pasaporte existentes.
-8. Captura: conserva burbujas, impactos y reacciones existentes.
-9. Power-ups: halos y pulsos decorativos alrededor de recompensas.
-10. Partículas: ambiente, destellos y efectos existentes integrados con el nuevo tratamiento.
-11. HUD: contraste y jerarquía reforzados.
-12. Pantallas: transiciones y paneles existentes con acabado más profundo.
-13. Tipografía/color: paletas diferenciadas por mundo y mejor lectura.
-14. Audio: conserva el sistema de audio sintetizado ya existente.
-15. Rendimiento: no agrega dependencias externas ni librerías; mantiene Canvas y PWA offline.
+## Integración
+- `agent_frames/frame_0.png` a `agent_frames/frame_15.png`: nuevos sprites RGBA del Agente Clásico.
+- `game.js`: carga de los sprites renovados y versión 33.0.
+- `index.html`: etiqueta visible y referencias de versión actualizadas.
+- `sw.js`: caché 33.0 y precarga de los sprites del agente.
+- `version.json`: metadatos 33.0.
 
-## Instalación incremental
-Reemplazar `game.js`, `style.css`, `sw.js`, `version.json` y `README.md`. No hay carpetas ni imágenes nuevas. Mantener todos los demás recursos y carpetas existentes.
+## Estados conectados
+- 0–3: espera.
+- 4–7: carrera.
+- 8–11: salto, caída y aterrizaje.
+- 12–15: lanzamiento de DNI.
 
-## Nota honesta
-Esta versión no reemplaza todavía los spritesheets por nuevos ciclos ilustrados frame a frame ni crea cinco fondos nuevos desde cero. Es una gran actualización integrada de presentación sobre los recursos actuales; la renovación de arte de personajes requiere sprites individuales recortados, revisados y conectados por estado.
+## Alcance
+Esta fase renueva realmente el Agente Clásico. El Agente Especialista, enemigos, jefes y fondos conservan sus recursos actuales; se renovarán en entregas posteriores para mantener consistencia y evitar sustituirlos por arte no integrado.
+
+## Instalación
+Reemplazar los seis archivos indicados en el paquete incremental y los 16 PNG dentro de `agent_frames/`. No eliminar ni reemplazar otras carpetas.

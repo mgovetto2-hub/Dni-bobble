@@ -1,10 +1,10 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),W=960,H=600,$=id=>document.getElementById(id);
-const VERSION='32.0';
+const VERSION='33.0';
 const bossFrames={idle:[],walk:[],attack:[],damage:[]};
 const worldBossFrames=Array.from({length:5},()=>({idle:[],walk:[],attack:[],damage:[]}));
 const agentFrames=[];
-for(let i=0;i<16;i++){const img=new Image();img.src=`./agent_frames/frame_${i}.png?v=15.0`;agentFrames.push(img)}
+for(let i=0;i<16;i++){const img=new Image();img.src=`./agent_frames/frame_${i}.png?v=33.0`;agentFrames.push(img)}
 const specialistFrames={idle:[],walk:[],jump:[],throw:[]},enemyFrames=Array.from({length:4},()=>[]),specialEnemyFrames=Array.from({length:3},()=>[]),boss1Frames={idle:[],walk:[],attack:[],damage:[],defeat:[]};
 for(const mode of Object.keys(specialistFrames))for(let i=0;i<4;i++){const img=new Image();img.src=`./specialist_frames/${mode}_${i}.png?v=15.0`;specialistFrames[mode].push(img)}
 for(let t=0;t<4;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_frames/type${t}_${i}.png?v=15.0`;enemyFrames[t].push(img)}
