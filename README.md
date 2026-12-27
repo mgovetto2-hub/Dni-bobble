@@ -53,3 +53,10 @@ Publicar reemplazando el contenido completo del repositorio.
 - Dificultad adaptativa moderada basada en combos y daño recibido.
 
 Publicar reemplazando el contenido completo del repositorio.
+
+
+## V26.0 – Visual Overhaul
+- Iluminación ambiental y partículas flotantes con parallax.
+- Estelas de proyectiles con brillo reforzado.
+- Pulido visual de HUD, botones, joystick, paneles y menú.
+- Se incluye atlas visual de referencia en `visual_assets/character_effects_atlas.png`.

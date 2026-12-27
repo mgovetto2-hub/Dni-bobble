@@ -105,3 +105,29 @@ html,body{position:fixed;inset:0;overflow:hidden!important;touch-action:none!imp
 .joystick{margin-top:-3px}
 .action-controls .control-btn{touch-action:none}
 @media(max-height:760px){.controls{transform:translateY(-8px)}}
+
+/* V26.0 — visual arcade polish */
+:root{--neon-cyan:#69e8ff;--neon-violet:#bd8aff;--gold:#ffd36e}
+body{background:radial-gradient(ellipse at 50% -10%,#243d76 0%,#101a3a 48%,#080f25 100%);color:#f4f8ff}
+.top{background:linear-gradient(115deg,rgba(22,42,86,.96),rgba(13,25,57,.96));border:1px solid rgba(117,205,255,.24);box-shadow:0 8px 26px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08)}
+.brand h1{letter-spacing:.13em;text-shadow:0 2px 0 #09132c,0 0 18px rgba(105,232,255,.24)}
+.game-wrap{border:1px solid rgba(113,206,255,.38);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 14px 34px rgba(0,0,0,.28)}
+.hud{background:linear-gradient(100deg,rgba(18,35,75,.98),rgba(27,43,88,.94));border-bottom:1px solid rgba(105,232,255,.25)}
+.hud-label{color:#8db5ed;letter-spacing:.16em}
+.canvas-box{background:#101b3d;position:relative;isolation:isolate}
+.canvas-box:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(141,226,255,.26);box-shadow:inset 0 0 34px rgba(68,155,255,.12),inset 0 -28px 55px rgba(10,20,55,.22);z-index:2}
+#game{filter:saturate(1.12) contrast(1.035)}
+.control-btn,.small-btn,.main-btn,.secondary-btn{transition:transform .13s ease,filter .13s ease,box-shadow .13s ease}
+.control-btn:active,.small-btn:active,.main-btn:active,.secondary-btn:active{transform:translateY(2px) scale(.97);filter:brightness(1.16)}
+.action-a{box-shadow:0 0 16px rgba(42,210,238,.18),inset 0 1px rgba(255,255,255,.2)}
+.action-b{box-shadow:0 0 16px rgba(84,155,255,.18),inset 0 1px rgba(255,255,255,.2)}
+.action-c{box-shadow:0 0 16px rgba(226,103,210,.18),inset 0 1px rgba(255,255,255,.2)}
+.joystick-ring{box-shadow:0 0 0 2px rgba(110,218,255,.14),0 0 24px rgba(78,190,255,.2),inset 0 0 18px rgba(91,183,255,.12)}
+.joystick-knob{box-shadow:0 0 18px rgba(106,226,255,.42),inset 0 2px 5px rgba(255,255,255,.5)}
+.panel{background:linear-gradient(145deg,rgba(31,58,112,.98),rgba(15,29,66,.99));border:2px solid rgba(105,232,255,.88);box-shadow:0 16px 42px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.14)}
+.eyebrow{color:#80edff;letter-spacing:.22em}
+.main-btn{background:linear-gradient(180deg,#ffe17b 0%,#ffc34f 62%,#e88b31 100%);box-shadow:0 5px 0 #9b4e25,0 8px 22px rgba(255,175,61,.18)}
+.agent-card{background:linear-gradient(145deg,rgba(42,73,128,.9),rgba(18,35,75,.96));border:1px solid rgba(151,207,255,.22)}
+.agent-card.selected{border-color:#78eaff;box-shadow:0 0 0 2px rgba(105,232,255,.22),0 0 22px rgba(105,232,255,.14)}
+@media(prefers-reduced-motion:no-preference){.version-tag{animation:versionGlow 3.4s ease-in-out infinite alternate}.logo{transition:transform .2s ease,filter .2s ease}.logo:active{transform:rotate(-7deg) scale(.96)}}
+@keyframes versionGlow{from{box-shadow:0 0 5px rgba(105,232,255,.08)}to{box-shadow:0 0 16px rgba(105,232,255,.3)}}
