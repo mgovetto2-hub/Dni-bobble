@@ -1,6 +1,9 @@
-# DNI BOBBLE V39.0 — WORLD REBORN
+# DNI BOBBLE V40.0 — GAME FEEL & POLISH
 
-Renovación visual de los cinco escenarios: Registro Civil, Centro de Impresión, Archivo General, Administración y Ministerio del Caos. Se reemplazaron los cinco fondos panorámicos y se reforzó la iluminación ambiental temática.
+Mejoras de respuesta visual sin modificar las reglas de juego: vibración breve de cámara ante impactos, destello de daño, golpe más contundente al derrotar jefes, transición de stage y presentación de entrada de jefe.
 
 ## Instalación incremental
-Reemplazar `game.js`, `index.html`, `sw.js`, `version.json`, `README.md` y los cinco archivos `worlds/world1.jpg` a `worlds/world5.jpg`. Conservar el resto del proyecto V38.0.
+Reemplazar `game.js`, `index.html`, `sw.js`, `version.json` y `README.md` sobre V39.0. No hay recursos gráficos nuevos ni carpetas que agregar. Conservar todos los demás archivos y carpetas.
+
+## Pruebas
+Sintaxis de JavaScript y Service Worker validada con Node.js. No se ha realizado prueba real en Android ni despliegue en GitHub Pages.
