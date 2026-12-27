@@ -1,13 +1,16 @@
-# DNI BOBBLE V44.0 — 24 FRAME ANIMATION TEST
+# DNI BOBBLE V44.1 — ANIMATION HOTFIX
 
-## Changes
-- Both agents now load 24-frame cycles for idle, walk/run, jump and DNI throw.
-- 96 frames per agent; 192 frames total.
-- Dedicated mode arrays and updated offline precache.
-- Sprite frames normalized to 128x128 transparent PNG canvases.
+## Motivo
+Se retira la integración defectuosa de 24 frames de V44.0. Los recortes de las hojas de sprites no correspondían a la cuadrícula real y producían poses partidas/incompatibles.
 
-## Install
-Replace `game.js`, `index.html`, `sw.js`, `version.json`, `README.md`. Replace the existing `agent_frames/` and `specialist_frames/` animation images with the 24 mode files in this package. Keep all other folders.
+## Corrección
+- Se restaura el sistema de animación estable de V43.0.
+- Se restaura el conjunto de sprites que se veía correctamente en V43.0.
+- Se actualiza versión y caché a 44.1 para evitar reutilizar recursos defectuosos de V44.0.
 
-## Validation
-JS and service worker syntax are checked; ZIP integrity is checked. Real Android / GitHub Pages visual testing is still required.
+## Instalación
+Reemplazar `game.js`, `index.html`, `sw.js`, `version.json` y `README.md`.
+No se agregan carpetas ni sprites. Mantener los recursos del proyecto V43.0.
+
+## Estado de pruebas
+Integridad de archivos y paquetes comprobada. La animación debe verificarse en el teléfono después de publicar/actualizar; no se declara prueba real de dispositivo.

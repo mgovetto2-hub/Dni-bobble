@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),W=960,H=600,$=id=>document.getElementById(id);
-const VERSION='44.0';
+const VERSION='44.1';
 const fxFrames=Array.from({length:4},()=>[]);
 for(let row=0;row<4;row++)for(let i=0;i<4;i++){const img=new Image();img.src=`./fx_frames/fx_${row}_${i}.png?v=38.0`;fxFrames[row].push(img)}
 let fxEffects=[];
@@ -8,10 +8,10 @@ function fxBurst(x,y,row=2,scale=1){fxEffects.push({x,y,row,scale,age:0,duration
 function drawV38FX(){for(const e of fxEffects){const t=Math.min(.999,e.age/e.duration),idx=Math.min(3,Math.floor(t*4)),img=fxFrames[e.row]?.[idx];if(!img?.complete||!img.naturalWidth)continue;const fade=Math.min(1,(1-t)*3);const size=76*e.scale*(.78+t*.34);ctx.save();ctx.globalAlpha=fade;ctx.shadowColor=e.row===3?'#5eeaff':e.row===2?'#ffb85e':'#8cecff';ctx.shadowBlur=13;ctx.drawImage(img,e.x-size/2,e.y-size/2,size,size);ctx.restore()}}
 const bossFrames={idle:[],walk:[],attack:[],damage:[]};
 const worldBossFrames=Array.from({length:5},()=>({idle:[],walk:[],attack:[],damage:[]}));
-const agentFrames={idle:[],walk:[],jump:[],throw:[]};
-for(const mode of Object.keys(agentFrames))for(let i=0;i<24;i++){const img=new Image();img.src=`./agent_frames/${mode}_${i}.png?v=44.0`;agentFrames[mode].push(img)}
+const agentFrames=[];
+for(let i=0;i<32;i++){const img=new Image();img.src=`./agent_frames/frame_${i}.png?v=44.1`;agentFrames.push(img)}
 const specialistFrames={idle:[],walk:[],jump:[],throw:[]},enemyFrames=Array.from({length:4},()=>[]),specialEnemyFrames=Array.from({length:3},()=>[]),heavyFrames=[],droneFrames=[],boss1Frames={idle:[],walk:[],attack:[],damage:[],defeat:[]};
-for(const mode of Object.keys(specialistFrames))for(let i=0;i<24;i++){const img=new Image();img.src=`./specialist_frames/${mode}_${i}.png?v=44.0`;specialistFrames[mode].push(img)}
+for(const mode of Object.keys(specialistFrames))for(let i=0;i<4;i++){const img=new Image();img.src=`./specialist_frames/${mode}_${i}.png?v=34.0`;specialistFrames[mode].push(img)}
 for(let t=0;t<4;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_frames/type${t}_${i}.png?v=35.0`;enemyFrames[t].push(img)}
 for(let i=0;i<4;i++){const tank=new Image();tank.src=`./enemy_frames/tank_${i}.png?v=36.0`;heavyFrames.push(tank);const drone=new Image();drone.src=`./enemy_frames/drone_${i}.png?v=36.0`;droneFrames.push(drone)}
 for(const mode of Object.keys(bossFrames)){const count=mode==='idle'||mode==='walk'?6:mode==='attack'?4:3;for(let i=0;i<count;i++){const img=new Image();img.src=`./boss_frames/${mode}_${i}.png?v=19.0`;bossFrames[mode].push(img)}}
@@ -136,8 +136,8 @@ ctx.fillStyle='rgba(22,35,55,.18)';ctx.fillRect(0,520,W,28);ctx.fillStyle='#9e76
 function agent(){
 const moving=Math.abs(p.vx)>18,airborne=!p.on,attacking=(p.attackAnim||0)>0;
 let mode=attacking?'throw':airborne?'jump':moving?'walk':'idle';
-const animIndex=attacking?clamp(Math.floor((.22-p.attackAnim)/.22*24),0,23):airborne?clamp(Math.floor((p.vy+520)/1040*23),0,23):moving?Math.floor(p.anim/3)%24:Math.floor(frame/3)%24;
-let sprite=(agentId===0?agentFrames[mode]:specialistFrames[mode])[animIndex];
+let idx=attacking?24+Math.min(7,Math.floor((.22-p.attackAnim)/.0275)):airborne?16+(p.vy< -170?1:p.vy<30?4:6):moving?8+(Math.floor(p.anim/10)%8):Math.floor(frame/8)%8;
+let sprite=agentId===0?agentFrames[idx]:specialistFrames[mode][mode==='idle'?Math.floor(frame/13)%4:mode==='walk'?Math.floor(p.anim/18)%4:mode==='jump'?clamp(p.vy< -170?1:p.vy<30?2:3,0,3):Math.min(3,Math.floor((.22-p.attackAnim)/.055))];
 ctx.save();const drawW=82,drawH=88,drawX=p.x+p.w/2-drawW/2,drawY=p.y+p.h-drawH+7+(!airborne&&!moving?Math.sin(frame*.10)*1.8:0);const runPulse=moving?Math.sin(p.anim*.22):0,jumpStretch=airborne?(p.vy<0?1.08:.94):1;ctx.translate(p.x+p.w/2,p.y+p.h-4);ctx.rotate((moving?Math.sin(p.anim*.11)*.055:0)+(attacking?(p.face*.045):0));ctx.scale(1+(moving?Math.abs(runPulse)*.035:0),jumpStretch);ctx.translate(-(p.x+p.w/2),-(p.y+p.h-4));ctx.save();ctx.globalAlpha=airborne?.12:.25;ctx.fillStyle='#06142c';ctx.beginPath();ctx.ellipse(p.x+p.w/2,Math.min(548,p.y+p.h+5),airborne?13:25,airborne?4:7,0,0,Math.PI*2);ctx.fill();ctx.restore();
 if(p.damageAnim>0){ctx.shadowColor='#ff604e';ctx.shadowBlur=18;ctx.globalAlpha=.86;}if(sprite&&sprite.complete&&sprite.naturalWidth){if(p.face<0){ctx.translate(drawX+drawW,0);ctx.scale(-1,1);ctx.drawImage(sprite,0,drawY,drawW,drawH)}else{ctx.drawImage(sprite,drawX,drawY,drawW,drawH)}}else{ctx.translate(p.x+p.w/2,p.y+p.h/2);const a=agents[agentId];round(-17,-18,34,31,8,a.shirt,'#183d60');round(-12,-37,24,22,8,'#e7b18d','#9a604b');round(-12,12,12,25,4,'#24344d');round(2,12,12,25,4,'#24344d')}
 ctx.restore();
