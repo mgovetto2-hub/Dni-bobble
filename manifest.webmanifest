@@ -1,5 +1,5 @@
 {
-  "name": "DNI BOBBLE 16.0 - Arcade Evolucionado",
+  "name": "DNI BOBBLE 25.0 - The Final Operative",
   "short_name": "DNI BOBBLE",
   "start_url": "./",
   "scope": "./",
@@ -7,7 +7,7 @@
   "orientation": "landscape",
   "background_color": "#101a3a",
   "theme_color": "#101a3a",
-  "description": "Arcade del Registro Civil: 25 stages, enemigos especializados y jefes.",
+  "description": "Arcade del Registro Civil: campaña de 25 stages, enemigos élite, salas secretas y jefe oculto.",
   "icons": [
     {
       "src": "icon.svg",

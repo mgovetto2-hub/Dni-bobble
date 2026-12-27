@@ -25,3 +25,31 @@ Reemplazar el contenido completo del repositorio GitHub Pages por los archivos d
 
 ## Validación
 Se validó la sintaxis de JavaScript y Service Worker, el JSON de versión y la integridad del ZIP. La jugabilidad y respuesta táctil deben probarse en un navegador Android real.
+
+
+## V25.0 – THE FINAL OPERATIVE
+
+- Jefe secreto Expediente Cero: aparece tras derrotar al jefe del stage 25 si el jugador alcanzó un combo máximo de 8 o más durante la campaña.
+- Enemigos élite: blindados, regeneradores, volátiles y drones.
+- Los enemigos capturados pueden escapar si no se destruye su burbuja a tiempo; los proyectiles enemigos pueden romper capturas.
+- Combos encadenados, explosiones de enemigos volátiles y multiplicador de puntos.
+- Eventos de supervivencia con refuerzos.
+- Armas secundarias temporales: perforante, rebotadora, magnética, ralentizadora, lluvia de DNI e invulnerabilidad.
+- Cofres secretos con una pequeña sala de guardianes y recompensas.
+- Ajuste moderado de dificultad basado en el rendimiento de la partida.
+
+Publicar reemplazando el contenido completo del repositorio.
+
+
+## V25.0 – THE FINAL OPERATIVE
+
+- Jefe secreto Expediente Cero: aparece tras derrotar al jefe del stage 25 si el combo máximo de la campaña llegó a 8 o más.
+- Enemigos élite: blindados, regeneradores, volátiles y drones voladores.
+- Los enemigos capturados pueden escapar si no se destruye su burbuja a tiempo; proyectiles enemigos pueden acortar el tiempo de captura.
+- Reacciones encadenadas y explosiones de enemigos volátiles.
+- Evento de supervivencia con refuerzos.
+- Armas secundarias temporales: DNI perforante, rebotador, imán de recompensas, ralentizador, lluvia de DNI e invulnerabilidad.
+- Cofres secretos que abren una sala de guardianes y recompensas.
+- Dificultad adaptativa moderada basada en combos y daño recibido.
+
+Publicar reemplazando el contenido completo del repositorio.
