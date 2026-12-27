@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),W=960,H=600,$=id=>document.getElementById(id);
-const VERSION='36.0';
+const VERSION='37.0';
 const bossFrames={idle:[],walk:[],attack:[],damage:[]};
 const worldBossFrames=Array.from({length:5},()=>({idle:[],walk:[],attack:[],damage:[]}));
 const agentFrames=[];
@@ -11,8 +11,8 @@ for(let t=0;t<4;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_
 for(let i=0;i<4;i++){const tank=new Image();tank.src=`./enemy_frames/tank_${i}.png?v=36.0`;heavyFrames.push(tank);const drone=new Image();drone.src=`./enemy_frames/drone_${i}.png?v=36.0`;droneFrames.push(drone)}
 for(const mode of Object.keys(bossFrames)){const count=mode==='idle'||mode==='walk'?6:mode==='attack'?4:3;for(let i=0;i<count;i++){const img=new Image();img.src=`./boss_frames/${mode}_${i}.png?v=19.0`;bossFrames[mode].push(img)}}
 for(let t=0;t<3;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_frames/${['dividido','perseguidor','escolta'][t]}_${i}.png?v=35.0`;specialEnemyFrames[t].push(img)}
-for(const mode of Object.keys(boss1Frames)){const count={idle:4,walk:6,attack:6,damage:3,defeat:6}[mode];for(let i=0;i<count;i++){const img=new Image();img.src=`./boss_frames/boss1_${mode}_${i}.png?v=19.0`;boss1Frames[mode].push(img)}}
-for(let w=1;w<5;w++)for(const mode of ['idle','walk','attack','damage'])for(let i=0;i<4;i++){const img=new Image();img.src=`./boss_frames/world${w+1}_${mode}_${i}.png?v=20.0`;worldBossFrames[w][mode].push(img)}
+for(const mode of Object.keys(boss1Frames)){const count={idle:4,walk:6,attack:6,damage:3,defeat:6}[mode];for(let i=0;i<count;i++){const img=new Image();img.src=`./boss_frames/boss1_${mode}_${i}.png?v=37.0`;boss1Frames[mode].push(img)}}
+for(let w=1;w<5;w++)for(const mode of ['idle','walk','attack','damage'])for(let i=0;i<4;i++){const img=new Image();img.src=`./boss_frames/world${w+1}_${mode}_${i}.png?v=37.0`;worldBossFrames[w][mode].push(img)}
 
 const worldBackgrounds=[];for(let i=1;i<=5;i++){const im=new Image();im.src=`./worlds/world${i}.jpg?v=17.0`;worldBackgrounds.push(im)}
 let waveQueue=[],waveTimer=0,waveNumber=0,waveTotal=0,stageVariant=0;
@@ -32,7 +32,7 @@ function unlockAchievement(id){const a=readAchievements();if(a[id])return;a[id]=
 function renderAchievements(){const host=$('achievementGrid');if(!host)return;const saved=readAchievements();host.innerHTML='';achievements.forEach(a=>{const card=document.createElement('div');card.className='achievement-card'+(saved[a[0]]?' earned':'');card.innerHTML=`<span>${a[3]}</span><b>${a[1]}</b><small>${a[2]}</small><em>${saved[a[0]]?'DESBLOQUEADO':'BLOQUEADO'}</em>`;host.appendChild(card)});$('achievementCount').textContent=`${Object.keys(saved).length} / ${achievements.length} LOGROS`}
 // V21 combat power-ups: capped multi-DNI, stackable rapid fire, shield, permanent jump upgrades and temporary speed/freeze.
 let powers={multi:1,rapid:0,shield:0,doubleJump:false,jumpLevel:0,speed:0,freeze:0};
-const bossArtNames=['printer_maldita','director_archivos','guardian_expedientes','ministro_caos'];for(const n of bossArtNames){const im=new Image();im.src=`./boss_worlds/${n}.png?v=15.0`;bossArt.push(im)}
+const bossArtNames=['printer_maldita','director_archivos','guardian_expedientes','ministro_caos'];for(const n of bossArtNames){const im=new Image();im.src=`./boss_worlds/${n}.png?v=37.0`;bossArt.push(im)}
 const worldThemes=[{name:'REGISTRO CIVIL',sub:'La oficina central',accent:'#65cde5'},{name:'CENTRO DE IMPRESIÓN',sub:'Máquinas fuera de control',accent:'#b49aff'},{name:'ARCHIVO GENERAL',sub:'Pasillos interminables',accent:'#8ed4ad'},{name:'ADMINISTRACIÓN',sub:'El laberinto de escritorios',accent:'#c2a5ed'},{name:'MINISTERIO DEL CAOS',sub:'La última audiencia',accent:'#f0a06c'}];
 const platformSets=[[[65,435,250,20],[645,435,250,20],[350,330,260,20],[70,225,220,20],[670,225,220,20]],[[40,440,190,20],[730,440,190,20],[270,350,190,20],[500,255,190,20],[80,170,170,20],[700,170,170,20]],[[80,430,180,20],[700,430,180,20],[380,350,200,20],[80,260,180,20],[700,260,180,20],[380,170,200,20]],[[40,440,240,20],[680,440,240,20],[300,360,360,20],[60,250,200,20],[700,250,200,20],[360,160,240,20]],[[60,440,180,20],[720,440,180,20],[280,350,160,20],[520,350,160,20],[160,240,180,20],[620,240,180,20],[380,150,200,20]]];
 const agents=[{name:'AGENTE CLÁSICO',speed:235,jump:590,hp:5,shirt:'#236fa8',accent:'#f2cf64'},{name:'AGENTE ESPECIALISTA',speed:275,jump:655,hp:4,shirt:'#8a4f9c',accent:'#ffcf70'}];
