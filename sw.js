@@ -1,4 +1,4 @@
-const VERSION = '48.0';
+const VERSION = '49.0';
 const CACHE = 'dni-bobble-v' + VERSION;
 const ASSETS=[];
 for(let i=1;i<=5;i++)ASSETS.push(`./worlds/world${i}.jpg`);

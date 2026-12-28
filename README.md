@@ -1,16 +1,14 @@
-# DNI BOBBLE V48.0 — HEAVY ENEMY ANIMATION
+# DNI BOBBLE V49.0 — JEFE 1: DIRECTOR DEL REGISTRO
 
-Renovación de dos enemigos especiales/evolucionados:
-- Tanque: 8 frames de movimiento pesado, reposo, ataque y daño.
-- Dron: 8 frames de flotación, inclinación, ataque y reacción.
-- Se actualizó el motor para cargar ocho imágenes por tipo.
-- Escala y línea de apoyo normalizadas en sprites 128x128 RGBA.
-- Service Worker precarga los nuevos frames.
-- Se conservan todos los demás enemigos, agentes, jefes y fondos de V47.0.
+Primera entrega individual del rediseño de jefes (Stage 5).
 
-Instalación incremental:
-Reemplazar game.js, index.html, sw.js, version.json y README.md.
-En enemy_frames reemplazar tank_0.png a tank_3.png y drone_0.png a drone_3.png; agregar tank_4.png a tank_7.png y drone_4.png a drone_7.png.
-Conservar el resto de enemy_frames y todas las demás carpetas.
+- 7 ciclos independientes de 8 frames: idle, walk, attack (expedientes), barrier, stamp, damage y defeat.
+- Sprites normalizados en lienzo 192x192 RGBA, con escala y línea de apoyo constantes.
+- Tres patrones del Director: abanico de expedientes; sello en el suelo con aviso; barrera/ataque de zona con aviso.
+- Los patrones de zona anuncian su posición antes del impacto.
+- Se eliminó el halo genérico de ataque del Director para evitar efectos visuales sin colisión correspondiente.
+- Los otros cuatro jefes conservan su comportamiento y recursos actuales.
 
-Validación: 16 PNG 128x128 RGBA, sintaxis JS/SW e integridad ZIP. Prueba visual Android pendiente.
+Instalación incremental sobre V48.0: reemplazar game.js, index.html, sw.js, version.json y README.md. En boss_frames agregar/reemplazar boss1_idle_0..7.png, boss1_walk_0..7.png, boss1_attack_0..7.png, boss1_barrier_0..7.png, boss1_stamp_0..7.png, boss1_damage_0..7.png y boss1_defeat_0..7.png. Conservar el resto de boss_frames y todas las demás carpetas.
+
+Validación: sintaxis JS/SW, 56 sprites 192x192 RGBA e integridad ZIP. La prueba de juego en Android queda pendiente.
