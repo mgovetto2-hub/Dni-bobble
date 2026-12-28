@@ -1,13 +1,11 @@
-# DNI BOBBLE V45.3 — AGENT FRAMES 8
+# DNI BOBBLE V45.4 — CLASSIC AGENT ANIMATION FIX
 
-Se confirma y fija la estructura del Agente Clásico en cuatro ciclos independientes de ocho fotogramas:
-- frame_0.png a frame_7.png: reposo.
-- frame_8.png a frame_15.png: caminata.
-- frame_16.png a frame_23.png: salto.
-- frame_24.png a frame_31.png: lanzamiento DNI.
+Correcciones del Agente Clásico:
+- Los 32 sprites se normalizaron sobre un lienzo de 128x128 con altura visible uniforme, centrado horizontal y línea de pies consistente.
+- Se conservan cuatro ciclos independientes de ocho imágenes: reposo (0-7), carrera (8-15), salto (16-23), lanzamiento (24-31).
+- El ciclo de lanzamiento ahora dura 0,40 segundos para que los ocho fotogramas puedan verse sin saltar abruptamente.
+- Se actualizó la versión de los recursos y caché para evitar sprites antiguos.
 
-Se hace explícito el cálculo de índice y se limita al rango 0–31. Se actualiza la versión de carga de imágenes para evitar caché antigua. No se reemplazan ni regeneran sprites; se conservan los 32 PNG originales.
+Instalación: reemplazar game.js, index.html, sw.js, version.json y README.md; reemplazar los 32 PNG dentro de agent_frames/. Mantener todas las demás carpetas sin cambios.
 
-Instalación: reemplazar game.js, index.html, sw.js, version.json y README.md. Mantener la carpeta agent_frames completa sin cambios.
-
-Validación: sintaxis JS/SW, existencia de 32 sprites, dimensiones 128x128 RGBA e integridad ZIP. Prueba visual Android pendiente.
+Validación: dimensiones y transparencia de 32 PNG, sintaxis JS/SW e integridad ZIP. Prueba visual Android pendiente.
