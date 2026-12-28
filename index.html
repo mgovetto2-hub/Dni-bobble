@@ -7,13 +7,13 @@
 <meta name="description" content="DNI Bobble: aventura arcade del Registro Civil.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=45.0">
+<link rel="stylesheet" href="style.css?v=45.2">
 <title>DNI BOBBLE</title>
 </head>
 <body>
 <main class="shell">
   <header class="top">
-    <div class="brand"><button id="homeBtn" class="logo" type="button" aria-label="Volver al inicio">DNI</button><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small><span class="version-tag">v45.0</span></div></div>
+    <div class="brand"><button id="homeBtn" class="logo" type="button" aria-label="Volver al inicio">DNI</button><div><h1>DNI BOBBLE</h1><small>OPERATIVO ARCADE</small><span class="version-tag">v45.2</span></div></div>
     <div class="top-actions"><button id="soundBtn" class="small-btn" aria-label="Activar o silenciar sonido">🔊</button><button id="updateBtn" class="small-btn" type="button">↻ Actualizar</button><button id="installBtn" class="small-btn" hidden>＋ Instalar</button></div>
   </header>
   <div id="updateNotice" class="update-notice" hidden role="status" aria-live="polite"><span id="updateMessage">Comprobando actualizaciones…</span><button id="applyUpdateBtn" type="button" hidden>ACTUALIZAR AHORA</button><button id="dismissUpdateBtn" type="button" aria-label="Cerrar aviso">×</button></div>
@@ -43,7 +43,7 @@
           <p>Capturá ciudadanos con tu <b>DNI</b>, activá el <b>Pasaporte</b> para despejar la oficina y superá los 25 stages y cinco jefes.</p>
           <div class="menu-actions"><button id="startBtn" class="main-btn menu-choice" data-menu="0">▶ NUEVO OPERATIVO</button><button id="continueBtn" class="secondary-btn menu-choice" hidden>↻ CONTINUAR DESDE EL ÚLTIMO STAGE</button><button id="mapBtn" class="secondary-btn menu-choice">🗺️ MAPA DE MUNDOS Y STAGES</button><button id="achievementsBtn" class="secondary-btn menu-choice">🏆 ARCHIVO DE LOGROS</button><button id="careerBtn" class="secondary-btn menu-choice">📊 PERFIL Y ESTADÍSTICAS</button><button id="helpBtn" class="menu-choice secondary-btn" data-menu="1">CONTROLES TÁCTILES</button></div>
           <p class="hint">Deslizá el dedo sobre el joystick circular para orientar al agente. Joystick: movimiento y dirección de disparo · A: DNI · B: saltar · C: Pasaporte (recarga cada 7 segundos).</p>
-          <p class="tiny">UN JUGADOR · 5 MUNDOS · 25 STAGES · 5 JEFES · v45.0</p><p id="helpText" class="help-text hidden">Deslizá el dedo en cualquier dirección sobre el joystick: izquierda/derecha para moverte y arriba, abajo, izquierda o derecha para orientar los disparos; no hay disparos diagonales. Arriba ya no salta. B: salto · A: DNI · C: Pasaporte con recarga automática de 7 segundos. DNI múltiple hasta x3; velocidad de disparo acumulable hasta nivel 5; sin poder explosivo. Multitouch habilitado.</p><p class="menu-hint">Elegí tu agente y tocá COMENZAR OPERATIVO.</p>
+          <p class="tiny">UN JUGADOR · 5 MUNDOS · 25 STAGES · 5 JEFES · v45.2</p><p id="helpText" class="help-text hidden">Deslizá el dedo en cualquier dirección sobre el joystick: izquierda/derecha para moverte y arriba, abajo, izquierda o derecha para orientar los disparos; no hay disparos diagonales. Arriba ya no salta. B: salto · A: DNI · C: Pasaporte con recarga automática de 7 segundos. DNI múltiple hasta x3; velocidad de disparo acumulable hasta nivel 5; sin poder explosivo. Multitouch habilitado.</p><p class="menu-hint">Elegí tu agente y tocá COMENZAR OPERATIVO.</p>
         </div>
       </div>
       <div id="stageMapOverlay" class="overlay hidden"><div class="panel map-panel"><div class="eyebrow">PROGRESO DE CAMPAÑA</div><h2>MAPA DE <em>OPERATIVOS</em></h2><p>Elegí cualquier stage que ya hayas desbloqueado. Los candados indican niveles pendientes.</p><div id="stageMapGrid" class="stage-map-grid"></div><button id="closeMapBtn" class="secondary-btn">VOLVER</button></div></div>
@@ -60,11 +60,11 @@
         <button class="control-btn action-c" data-key="pass" aria-label="C: pasaporte"><b>C</b><small>PASAP.</small></button>
       </div>
     </div>
-    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><span class="version-foot">DNI BOBBLE · v45.0</span></div>
+    <div class="underbar"><span>🗂️ <b id="mission">Misión: ordenar el operativo</b></span><span class="version-foot">DNI BOBBLE · v45.2</span></div>
   </section>
   <footer>Hecho para sobrevivir a cualquier fila. <span>© DNI BOBBLE · ARCADE</span></footer>
 </main>
-<script src="game.js?v=45.0"></script>
+<script src="game.js?v=45.2"></script>
 <script>
 (()=> {
  const btn=document.getElementById('updateBtn'), notice=document.getElementById('updateNotice'),
