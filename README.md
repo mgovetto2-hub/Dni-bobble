@@ -1,11 +1,25 @@
-# DNI BOBBLE V45.4 — CLASSIC AGENT ANIMATION FIX
+# DNI BOBBLE V46.0 — ENEMY ANIMATION REBIRTH
 
-Correcciones del Agente Clásico:
-- Los 32 sprites se normalizaron sobre un lienzo de 128x128 con altura visible uniforme, centrado horizontal y línea de pies consistente.
-- Se conservan cuatro ciclos independientes de ocho imágenes: reposo (0-7), carrera (8-15), salto (16-23), lanzamiento (24-31).
-- El ciclo de lanzamiento ahora dura 0,40 segundos para que los ocho fotogramas puedan verse sin saltar abruptamente.
-- Se actualizó la versión de los recursos y caché para evitar sprites antiguos.
+Primera etapa de ampliación de animaciones de enemigos.
 
-Instalación: reemplazar game.js, index.html, sw.js, version.json y README.md; reemplazar los 32 PNG dentro de agent_frames/. Mantener todas las demás carpetas sin cambios.
+## Cambios
+- Los cuatro enemigos normales (type0 a type3) pasan de cuatro a ocho fotogramas.
+- Se incorporan 32 sprites nuevos/renovados, con fondo eliminado y lienzo uniforme de 128x128 RGBA.
+- El motor carga ocho imágenes por tipo y selecciona frames distintos para caminar, reposo, persecución y ataque.
+- Los tamaños de dibujo se unifican para reducir cambios bruscos de escala.
+- El Service Worker precarga los 32 sprites de enemigos.
+- Se mantienen los sprites del Agente Clásico, Especialista, enemigos especiales y jefes.
 
-Validación: dimensiones y transparencia de 32 PNG, sintaxis JS/SW e integridad ZIP. Prueba visual Android pendiente.
+## Mapeo
+- type0: Colado
+- type1: Corredor
+- type2: Saltarín
+- type3: Gestor
+
+## Instalación incremental
+Reemplazar `game.js`, `index.html`, `sw.js`, `version.json`, `README.md`.
+Dentro de `enemy_frames/`, reemplazar `type0_0.png` a `type3_3.png` y agregar `type0_4.png` a `type3_7.png`.
+Conservar el resto de la carpeta `enemy_frames/` y todas las demás carpetas.
+
+## Validación
+Sprites 128x128 RGBA, 32 archivos verificados; JavaScript y Service Worker validados con node --check; ZIP íntegro. Prueba visual Android pendiente.
