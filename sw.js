@@ -1,11 +1,11 @@
-const VERSION = '47.0';
+const VERSION = '48.0';
 const CACHE = 'dni-bobble-v' + VERSION;
 const ASSETS=[];
 for(let i=1;i<=5;i++)ASSETS.push(`./worlds/world${i}.jpg`);
 for(let i=0;i<32;i++)ASSETS.push(`./agent_frames/frame_${i}.png`);
 for(const mode of ['idle','walk','jump','throw'])for(let i=0;i<8;i++)ASSETS.push(`./specialist_frames/${mode}_${i}.png`);
 for(let t=0;t<4;t++)for(let i=0;i<8;i++)ASSETS.push(`./enemy_frames/type${t}_${i}.png`);
-for(const name of ['tank','drone'])for(let i=0;i<4;i++)ASSETS.push(`./enemy_frames/${name}_${i}.png`);
+for(const name of ['tank','drone'])for(let i=0;i<8;i++)ASSETS.push(`./enemy_frames/${name}_${i}.png`);
 for(const name of ['dividido','perseguidor','escolta'])for(let i=0;i<8;i++)ASSETS.push(`./enemy_frames/${name}_${i}.png`);
 for(const mode of ['idle','walk'])for(let i=0;i<6;i++)ASSETS.push(`./boss_frames/${mode}_${i}.png`);
 for(let i=0;i<4;i++)ASSETS.push(`./boss_frames/attack_${i}.png`);
