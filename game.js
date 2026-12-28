@@ -9,7 +9,7 @@ function drawV38FX(){for(const e of fxEffects){const t=Math.min(.999,e.age/e.dur
 const bossFrames={idle:[],walk:[],attack:[],damage:[]};
 const worldBossFrames=Array.from({length:5},()=>({idle:[],walk:[],attack:[],damage:[]}));
 const agentFrames=[];
-for(let i=0;i<32;i++){const img=new Image();img.src=`./agent_frames/frame_${i}.png?v=44.1`;agentFrames.push(img)}
+for(let i=0;i<32;i++){const img=new Image();img.src=`./agent_frames/frame_${i}.png?v=45.3`;agentFrames.push(img)}
 const specialistFrames={idle:[],walk:[],jump:[],throw:[]},enemyFrames=Array.from({length:4},()=>[]),specialEnemyFrames=Array.from({length:3},()=>[]),heavyFrames=[],droneFrames=[],boss1Frames={idle:[],walk:[],attack:[],damage:[],defeat:[]};
 for(const mode of Object.keys(specialistFrames))for(let i=0;i<8;i++){const img=new Image();img.src=`./specialist_frames/${mode}_${i}.png?v=45.1`;specialistFrames[mode].push(img)}
 for(let t=0;t<4;t++)for(let i=0;i<4;i++){const img=new Image();img.src=`./enemy_frames/type${t}_${i}.png?v=35.0`;enemyFrames[t].push(img)}
@@ -127,7 +127,7 @@ platforms.slice(1).forEach(q=>{
 function agent(){
 const moving=Math.abs(p.vx)>18,airborne=!p.on,attacking=(p.attackAnim||0)>0;
 let mode=attacking?'throw':airborne?'jump':moving?'walk':'idle';
-const throwFrame=clamp(Math.floor(((.28-p.attackAnim)/.28)*8),0,7);const jumpFrame=clamp(Math.floor(((p.vy+agents[agentId].jump)/(agents[agentId].jump*1.75))*8),0,7);let idx=attacking?24+throwFrame:airborne?16+jumpFrame:moving?8+(Math.floor(p.anim/10)%8):Math.floor(frame/8)%8;
+const throwFrame=clamp(Math.floor(((.28-p.attackAnim)/.28)*8),0,7);const jumpFrame=clamp(Math.floor(((p.vy+agents[agentId].jump)/(agents[agentId].jump*1.75))*8),0,7);const idleFrame=Math.floor(frame/8)%8,walkFrame=Math.floor(p.anim/10)%8;const classicFrame=attacking?24+throwFrame:airborne?16+jumpFrame:moving?8+walkFrame:idleFrame;let idx=clamp(classicFrame,0,31);
 const specialistIdx=mode==='idle'?Math.floor(frame/8)%8:mode==='walk'?Math.floor(p.anim/10)%8:mode==='jump'?jumpFrame:throwFrame;let sprite=agentId===0?agentFrames[idx]:specialistFrames[mode][specialistIdx];
 ctx.save();const drawW=82,drawH=88,drawX=p.x+p.w/2-drawW/2,drawY=p.y+p.h-drawH+7+(!airborne&&!moving?Math.sin(frame*.10)*1.8:0);const runPulse=moving?Math.sin(p.anim*.22):0,jumpStretch=airborne?(p.vy<0?1.08:.94):1;ctx.translate(p.x+p.w/2,p.y+p.h-4);ctx.rotate((moving?Math.sin(p.anim*.11)*.055:0)+(attacking?(p.face*.045):0));ctx.scale(1+(moving?Math.abs(runPulse)*.035:0),jumpStretch);ctx.translate(-(p.x+p.w/2),-(p.y+p.h-4));ctx.save();ctx.globalAlpha=airborne?.12:.25;ctx.fillStyle='#06142c';ctx.beginPath();ctx.ellipse(p.x+p.w/2,Math.min(548,p.y+p.h+5),airborne?13:25,airborne?4:7,0,0,Math.PI*2);ctx.fill();ctx.restore();
 if(p.damageAnim>0){ctx.shadowColor='#ff604e';ctx.shadowBlur=18;ctx.globalAlpha=.86;}if(sprite&&sprite.complete&&sprite.naturalWidth){if(p.face<0){ctx.translate(drawX+drawW,0);ctx.scale(-1,1);ctx.drawImage(sprite,0,drawY,drawW,drawH)}else{ctx.drawImage(sprite,drawX,drawY,drawW,drawH)}}else{ctx.translate(p.x+p.w/2,p.y+p.h/2);const a=agents[agentId];round(-17,-18,34,31,8,a.shirt,'#183d60');round(-12,-37,24,22,8,'#e7b18d','#9a604b');round(-12,12,12,25,4,'#24344d');round(2,12,12,25,4,'#24344d')}

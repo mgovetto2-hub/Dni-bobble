@@ -1,11 +1,13 @@
-# DNI BOBBLE V45.2 — STATIC STAGE BACKGROUNDS
+# DNI BOBBLE V45.3 — AGENT FRAMES 8
 
-Cambios:
-- Se desactivaron las animaciones ambientales del escenario: parallax de edificios/archivadores, papeles flotantes, motas, haces de luz y pulsos de iluminación.
-- Los fondos de los mundos permanecen estáticos.
-- Se conservan las animaciones de elementos tangibles: plataformas móviles, cintas transportadoras, plataformas frágiles, peligros, personajes, enemigos, proyectiles y efectos de combate.
-- No se modificó la física ni la lógica de movimiento de los personajes.
+Se confirma y fija la estructura del Agente Clásico en cuatro ciclos independientes de ocho fotogramas:
+- frame_0.png a frame_7.png: reposo.
+- frame_8.png a frame_15.png: caminata.
+- frame_16.png a frame_23.png: salto.
+- frame_24.png a frame_31.png: lanzamiento DNI.
 
-Instalación: reemplazar game.js, index.html, sw.js, version.json y README.md. No agregar ni reemplazar imágenes.
+Se hace explícito el cálculo de índice y se limita al rango 0–31. Se actualiza la versión de carga de imágenes para evitar caché antigua. No se reemplazan ni regeneran sprites; se conservan los 32 PNG originales.
 
-Validación: sintaxis JS y SW e integridad ZIP. Pendiente prueba visual en Android.
+Instalación: reemplazar game.js, index.html, sw.js, version.json y README.md. Mantener la carpeta agent_frames completa sin cambios.
+
+Validación: sintaxis JS/SW, existencia de 32 sprites, dimensiones 128x128 RGBA e integridad ZIP. Prueba visual Android pendiente.
