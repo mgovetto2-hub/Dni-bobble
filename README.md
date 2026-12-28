@@ -1,16 +1,16 @@
-# DNI BOBBLE V44.1 — ANIMATION HOTFIX
+# DNI BOBBLE V45.0 — ANIMATION RESTORATION
 
-## Motivo
-Se retira la integración defectuosa de 24 frames de V44.0. Los recortes de las hojas de sprites no correspondían a la cuadrícula real y producían poses partidas/incompatibles.
+## Cambios
+- Se abandona el experimento de 24 frames.
+- Agente Clásico: 8 frames por ciclo (idle, carrera, salto, lanzamiento DNI), 32 sprites existentes reutilizados.
+- Agente Especialista: 8 frames nuevos por ciclo, 32 sprites en total.
+- El salto usa la velocidad vertical para recorrer los ocho fotogramas durante ascenso y descenso.
+- Se mantiene la física y la lógica de combate de la base estable V44.1.
 
-## Corrección
-- Se restaura el sistema de animación estable de V43.0.
-- Se restaura el conjunto de sprites que se veía correctamente en V43.0.
-- Se actualiza versión y caché a 44.1 para evitar reutilizar recursos defectuosos de V44.0.
+## Instalación incremental
+Reemplazar `game.js`, `sw.js`, `version.json`, `README.md` e `index.html`.
+Agregar/reemplazar `specialist_frames/idle_0.png` a `idle_7.png`, `walk_0.png` a `walk_7.png`, `jump_0.png` a `jump_7.png` y `throw_0.png` a `throw_7.png`.
+Conservar el resto de recursos.
 
-## Instalación
-Reemplazar `game.js`, `index.html`, `sw.js`, `version.json` y `README.md`.
-No se agregan carpetas ni sprites. Mantener los recursos del proyecto V43.0.
-
-## Estado de pruebas
-Integridad de archivos y paquetes comprobada. La animación debe verificarse en el teléfono después de publicar/actualizar; no se declara prueba real de dispositivo.
+## Validación
+Sintaxis JavaScript y Service Worker; dimensiones y transparencia de los 32 sprites; integridad ZIP. No se ha realizado prueba en dispositivo Android.
